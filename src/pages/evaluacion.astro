@@ -1,7 +1,8 @@
 ---
 // Landing para Google Ads, enfocada en redes: un solo objetivo (solicitar el servicio de redes).
-// Sin menú de navegación; el formulario es mínimo (nombre, correo y teléfono) y queda visible sin scroll
-// y, en móvil, justo después del titular. noindex para no competir con /servicios/redes-empresariales.
+// Sin menú de navegación. Diseño de dos columnas en escritorio: el contenido a la izquierda y el formulario
+// fijo (sticky) a la derecha mientras se baja por la página. En móvil el formulario va después del titular y,
+// al tocar "Solicitar" en la barra inferior desde otra parte de la página, se abre como panel desde abajo.
 // Los textos son los del cliente para Redes (src/data/redes.ts). Los UTM y el gclid de la URL viajan en el
 // envío del formulario (ver src/scripts/forms.ts), por ejemplo: /evaluacion?utm_source=google&utm_medium=cpc&utm_campaign=redes
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -40,21 +41,18 @@ const faqs = [
   faqs={faqs}
   mobileCta={{ href: '#form-evaluacion', label: 'Solicitar' }}
 >
-  <section class="lp-hero" aria-labelledby="lp-title">
+  <div class="lp-shell">
     <div class="lp-bg" aria-hidden="true">
       <Photo name="cables-red-azules-conectados" alt="" eager widths={[768, 1280, 1920]} sizes="100vw" />
     </div>
-    <div class="wrap lp-grid">
-      <div class="lp-copy" data-hero>
-        <p class="eyebrow">{s.eyebrow}</p>
-        <h1 id="lp-title">{s.h1}</h1>
-        <p class="lead">{s.lead}</p>
-      </div>
-      <div class="lp-form">
-        <LeadForm id="form-evaluacion" variant="landing" service={s.formValue} source="landing-evaluacion" title={s.cta} subtitle="Solo 3 datos. Le llamamos para conocer su red." submitLabel={s.cta}
-          legal="La solicitud no implica la contratación del servicio." />
-      </div>
-      <div class="lp-more">
+
+    <div class="wrap lp-layout">
+      <section class="lp-sec lp-hero" aria-labelledby="lp-title">
+        <div class="lp-copy" data-hero>
+          <p class="eyebrow">{s.eyebrow}</p>
+          <h1 id="lp-title">{s.h1}</h1>
+          <p class="lead">{s.lead}</p>
+        </div>
         <div class="btn-row lp-alt">
           <a class="btn btn--wa" href={whatsappUrl(waText)} target="_blank" rel="noopener" data-track="click_whatsapp" data-track-loc="landing-hero"><Icon name="WhatsApp" /> Hablar por WhatsApp<span class="sr-only"> (abre en otra pestaña)</span></a>
           <a class="btn btn--ghost" href={SITE.phoneHref} data-track="click_to_call" data-track-loc="landing-hero"><Icon name="Phone" /> Llamar ahora</a>
@@ -64,72 +62,70 @@ const faqs = [
           <li><Icon name="Users" size={16} /> <strong>PyMEs</strong> · oficinas e industrias</li>
           <li><Icon name="Wifi" size={16} /> <strong>Wi-Fi, LAN</strong> y fibra óptica</li>
         </ul>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="section" aria-labelledby="lp-problemas">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Problemas que resolvemos</p>
-        <h2 id="lp-problemas">{redesIntro.problemasTitulo}</h2>
-        <p class="muted">{redesIntro.problemasTexto}</p>
-        <p class="muted">{redesIntro.problemasLista}</p>
-      </div>
-      <ul class="grid g3 g5">
-        {redesProblemas.map((r) => (
-          <li class="card"><span class="icon-chip icon-chip--warn"><Icon name={r.icon} /></span><h3>{r.title}</h3><p>{r.text}</p></li>
-        ))}
-      </ul>
-    </div>
-  </section>
+      <aside class="lp-aside" aria-label="Solicitud de servicio">
+        <div class="lp-sheet" data-sheet>
+          <button class="lp-sheet__close" type="button" data-sheet-close aria-label="Cerrar formulario"><Icon name="X" size={20} /></button>
+          <LeadForm id="form-evaluacion" variant="landing" service={s.formValue} source="landing-evaluacion" title={s.cta} subtitle="Solo 3 datos. Le llamamos para conocer su red." submitLabel={s.cta}
+            legal="La solicitud no implica la contratación del servicio." />
+        </div>
+      </aside>
 
-  <section class="section--tight" aria-labelledby="lp-soluciones">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Soluciones de redes de comunicaciones</p>
-        <h2 id="lp-soluciones">{redesIntro.solucionesTitulo}</h2>
-      </div>
-      <ol class="grid g3 g5 numbered">
-        {redesSoluciones.map((x, i) => (
-          <li class="card"><span class="numbered__n num">{String(i + 1).padStart(2, '0')}</span><span class="icon-chip"><Icon name={x.icon} /></span><h3>{x.title}</h3><p>{x.text}</p></li>
-        ))}
-      </ol>
-      <p class="more-link"><a class="link-arrow" href="#form-evaluacion">{s.cta} <Icon name="ArrowRight" /></a></p>
-    </div>
-  </section>
+      <section class="lp-sec" aria-labelledby="lp-problemas">
+        <div class="section-head">
+          <p class="eyebrow">Problemas que resolvemos</p>
+          <h2 id="lp-problemas">{redesIntro.problemasTitulo}</h2>
+          <p class="muted">{redesIntro.problemasTexto}</p>
+          <p class="muted">{redesIntro.problemasLista}</p>
+        </div>
+        <ul class="grid g2">
+          {redesProblemas.map((r) => (
+            <li class="card"><span class="icon-chip icon-chip--warn"><Icon name={r.icon} /></span><h3>{r.title}</h3><p>{r.text}</p></li>
+          ))}
+        </ul>
+      </section>
 
-  <section class="section" aria-labelledby="lp-beneficios">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Beneficios</p>
-        <h2 id="lp-beneficios">{redesIntro.beneficiosTitulo}</h2>
-      </div>
-      <ul class="grid g3 g5">
-        {redesBeneficios.map((b) => (
-          <li class="card"><span class="icon-chip"><Icon name="CircleCheck" /></span><h3>{b.title}</h3><p>{b.text}</p></li>
-        ))}
-      </ul>
-    </div>
-  </section>
+      <section class="lp-sec" aria-labelledby="lp-soluciones">
+        <div class="section-head">
+          <p class="eyebrow">Soluciones de redes de comunicaciones</p>
+          <h2 id="lp-soluciones">{redesIntro.solucionesTitulo}</h2>
+        </div>
+        <ol class="grid g2 numbered">
+          {redesSoluciones.map((x, i) => (
+            <li class="card"><span class="numbered__n num">{String(i + 1).padStart(2, '0')}</span><span class="icon-chip"><Icon name={x.icon} /></span><h3>{x.title}</h3><p>{x.text}</p></li>
+          ))}
+        </ol>
+      </section>
 
-  <section class="section--tight" aria-labelledby="lp-pasos">
-    <div class="wrap">
-      <div class="steps-head">
-        <div>
+      <section class="lp-sec" aria-labelledby="lp-beneficios">
+        <div class="section-head">
+          <p class="eyebrow">Beneficios</p>
+          <h2 id="lp-beneficios">{redesIntro.beneficiosTitulo}</h2>
+        </div>
+        <ul class="grid g2">
+          {redesBeneficios.map((b) => (
+            <li class="card"><span class="icon-chip"><Icon name="CircleCheck" /></span><h3>{b.title}</h3><p>{b.text}</p></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="lp-sec" aria-labelledby="lp-pasos">
+        <div class="section-head">
           <p class="eyebrow">Cómo funciona</p>
           <h2 id="lp-pasos">¿Qué sucede después de enviar su solicitud?</h2>
         </div>
-        <a class="link-arrow" href="#form-evaluacion">{s.cta} <Icon name="ArrowRight" /></a>
-      </div>
-      <ol class="grid g4">
-        {pasos.map((p, i) => (
-          <li class="card"><span class="tag tag--lime">Paso {i + 1}</span><h3>{p.title}</h3><p>{p.text}</p></li>
-        ))}
-      </ol>
-      <p class="also">Además de redes, ConneXis ofrece ciberseguridad y seguridad electrónica.</p>
+        <ol class="grid g2">
+          {pasos.map((p, i) => (
+            <li class="card"><span class="tag tag--lime">Paso {i + 1}</span><h3>{p.title}</h3><p>{p.text}</p></li>
+          ))}
+        </ol>
+        <p class="also">Además de redes, ConneXis ofrece ciberseguridad y seguridad electrónica.</p>
+      </section>
     </div>
-  </section>
+  </div>
+
+  <div class="lp-backdrop" data-sheet-backdrop hidden></div>
 
   <Faq faqs={faqs} title="Antes de solicitarlo" intro="¿Otra duda?" />
 
@@ -149,49 +145,109 @@ const faqs = [
   </section>
 </BaseLayout>
 
+<script>
+  // Móvil: si el formulario no está a la vista, "Solicitar" lo abre como panel desde abajo (en vez de subir la página).
+  const mobile = window.matchMedia('(max-width: 899px)');
+  const sheet = document.querySelector<HTMLElement>('[data-sheet]');
+  const aside = document.querySelector<HTMLElement>('.lp-aside');
+  const backdrop = document.querySelector<HTMLElement>('[data-sheet-backdrop]');
+
+  if (sheet && aside && backdrop) {
+    const open = () => {
+      aside.style.minHeight = `${sheet.offsetHeight}px`; // conserva el hueco para que la página no salte
+      sheet.classList.add('is-sheet');
+      sheet.setAttribute('role', 'dialog');
+      sheet.setAttribute('aria-modal', 'true');
+      backdrop.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      sheet.querySelector<HTMLElement>('input:not([type="hidden"]):not([name="bot-field"])')?.focus({ preventScroll: true });
+    };
+    const close = () => {
+      sheet.classList.remove('is-sheet');
+      sheet.removeAttribute('role');
+      sheet.removeAttribute('aria-modal');
+      backdrop.hidden = true;
+      aside.style.minHeight = '';
+      document.documentElement.style.overflow = '';
+    };
+
+    document.querySelectorAll<HTMLAnchorElement>('a[href="#form-evaluacion"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        if (!mobile.matches) return;
+        if (sheet.classList.contains('is-sheet')) { e.preventDefault(); return; }
+        const r = sheet.getBoundingClientRect();
+        const visible = r.top < window.innerHeight * 0.75 && r.bottom > 120;
+        if (visible) return; // ya está en pantalla: basta el desplazamiento normal
+        e.preventDefault();
+        open();
+      });
+    });
+    backdrop.addEventListener('click', close);
+    sheet.querySelector('[data-sheet-close]')?.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheet.classList.contains('is-sheet')) close(); });
+    mobile.addEventListener('change', () => { if (!mobile.matches) close(); });
+  }
+</script>
+
 <style>
-  .lp-hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(36px, 6vw, 80px); }
+  /* Sin isolation ni z-index aquí: el panel móvil (z-index 130) debe poder quedar por encima de la barra inferior. */
+  .lp-shell { position: relative; }
   /* Foto de fondo del encabezado, oscurecida para que el texto se lea bien. */
-  .lp-bg { position: absolute; inset: 0; z-index: -1; }
+  .lp-bg { position: absolute; inset: 0 0 auto 0; height: clamp(620px, 88vh, 860px); z-index: -1; }
   .lp-bg :global(.photo) { position: absolute; inset: 0; border-radius: 0; background: var(--bg); }
   .lp-bg :global(picture) { display: block; width: 100%; height: 100%; }
   .lp-bg :global(.photo img) { filter: brightness(1.15) saturate(1.15); transform: none !important; }
   .lp-bg :global(.photo)::after {
-    background: linear-gradient(90deg, rgba(10, 13, 16, 0.9) 0%, rgba(10, 13, 16, 0.68) 45%, rgba(10, 13, 16, 0.3) 100%), linear-gradient(180deg, transparent 70%, var(--bg) 100%);
+    background: linear-gradient(90deg, rgba(10, 13, 16, 0.9) 0%, rgba(10, 13, 16, 0.68) 45%, rgba(10, 13, 16, 0.3) 100%), linear-gradient(180deg, transparent 55%, var(--bg) 100%);
   }
   @media (max-width: 899px) {
     .lp-bg :global(.photo)::after { background: linear-gradient(180deg, rgba(10, 13, 16, 0.86) 0%, rgba(10, 13, 16, 0.72) 55%, var(--bg) 100%); }
   }
-  .lp-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 440px); grid-template-areas: 'copy form' 'more form'; gap: 8px clamp(32px, 6vw, 80px); align-items: start; }
-  .lp-copy { grid-area: copy; }
-  .lp-form { grid-area: form; }
-  .lp-more { grid-area: more; }
-  .lp-copy h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
+
+  /* Móvil y tablet: una columna; el formulario va justo después del titular (fila 2). */
+  .lp-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .lp-sec { grid-column: 1; padding-block: clamp(28px, 5vw, 48px); }
+  .lp-hero { padding-top: clamp(36px, 6vw, 72px); padding-bottom: 8px; }
+  .lp-aside { grid-column: 1; grid-row: 2; }
+  .lp-copy h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); }
   .lp-copy .lead { margin: 18px 0 8px; }
-  .lp-alt { margin: 16px 0 24px; }
+  .lp-alt { margin: 16px 0 20px; }
   .badges { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
   .badges li { display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.88rem; color: var(--muted); background: rgba(19, 24, 29, 0.85); }
   .badges strong { color: var(--text); font-weight: 600; }
   .badges :global(svg) { color: var(--lime); }
-  @media (max-width: 899px) { .lp-grid { grid-template-columns: 1fr; grid-template-areas: 'copy' 'form' 'more'; gap: 20px; } }
+
+  /* Escritorio: contenido a la izquierda y formulario fijo a la derecha durante toda la bajada. */
+  @media (min-width: 1100px) {
+    .lp-layout { grid-template-columns: minmax(0, 1fr) 420px; column-gap: clamp(40px, 5vw, 72px); }
+    .lp-aside { grid-column: 2; grid-row: 1 / span 5; padding-top: clamp(36px, 6vw, 72px); }
+    .lp-sheet { position: sticky; top: calc(var(--header-h) + 16px); max-height: calc(100vh - var(--header-h) - 32px); overflow-y: auto; }
+  }
+  .lp-sheet__close { display: none; }
+
+  /* Móvil: panel desde abajo que se abre con "Solicitar". */
+  .lp-backdrop { position: fixed; inset: 0; z-index: 125; background: rgba(0, 0, 0, 0.6); }
+  .lp-backdrop[hidden] { display: none; }
+  @media (max-width: 899px) {
+    .lp-sheet.is-sheet {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 130; max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain;
+      border-radius: 20px 20px 0 0; background: var(--surface); border-top: 1px solid var(--line-strong);
+      box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.6); padding-bottom: env(safe-area-inset-bottom);
+    }
+    .lp-sheet.is-sheet :global(.lead) { border: 0; border-radius: 0; background: transparent; padding-top: 28px; }
+    .lp-sheet.is-sheet .lp-sheet__close {
+      display: grid; place-items: center; position: absolute; top: 10px; right: 10px; z-index: 1; width: 40px; height: 40px;
+      border-radius: 50%; border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); cursor: pointer;
+    }
+  }
 
   .grid { list-style: none; }
-  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .g4 .tag { margin-bottom: 14px; }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g2 > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  @media (max-width: 640px) { .g2 { grid-template-columns: 1fr; } }
   .icon-chip--warn { background: rgba(91, 200, 220, 0.1); color: var(--cyan); }
   .numbered__n { position: absolute; top: 20px; right: 22px; color: var(--faint); font-size: 0.85rem; }
-  .more-link { margin-top: 24px; }
-  @media (max-width: 1023px) { .g4, .g3 { grid-template-columns: 1fr 1fr; } .g5 > li:last-child { grid-column: 1 / -1; } }
-  @media (max-width: 680px) { .g4, .g3 { grid-template-columns: 1fr; } }
-  /* 5 tarjetas en escritorio: 3 arriba (2/6 cada una) y las 2 últimas a la mitad (3/6), sin hueco vacío. */
-  @media (min-width: 1024px) {
-    .g5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    .g5 > li { grid-column: span 2; }
-    .g5 > li:nth-last-child(-n + 2) { grid-column: span 3; }
-  }
-  .steps-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
-  .steps-head h2 { margin: 0; }
+  .lp-sec :global(.tag) { margin-bottom: 14px; }
   .also { margin-top: 28px; color: var(--faint); font-size: 0.92rem; }
   .lp-final { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: clamp(24px, 4vw, 44px); border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(135deg, #141a20, #0f1418); }
   .lp-final h2 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); max-width: 22ch; }
