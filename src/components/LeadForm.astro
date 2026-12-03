@@ -30,7 +30,8 @@ const {
 // sola notificación); el campo "origen" indica desde qué página llegó cada prospecto.
 const formName = 'solicitud';
 // Parámetros de campaña: forms.ts los llena desde la URL (?utm_source=…&gclid=…) y viajan en el envío.
-// Deben existir en el HTML para que Netlify los detecte al desplegar; si llegan vacíos no se envían.
+// Deben existir en el HTML para que Netlify los detecte al desplegar. El correo nativo de Netlify lista
+// todos los campos del formulario, incluso los vacíos; eso no se puede ocultar sin un correo propio.
 const trackingFields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'];
 const H = headingLevel;
 const f = (name: string) => `${id}-${name}`;
@@ -40,8 +41,6 @@ const serviceOptions = ['Redes de comunicaciones', 'Ciberseguridad', 'Seguridad 
   data-netlify="true" netlify-honeypot="bot-field" data-lead-form data-endpoint={ENV.formEndpoint} data-source={source}
   aria-labelledby={f('title')}>
   <input type="hidden" name="form-name" value={formName} />
-  <input type="hidden" name="origen" value={source} />
-  {trackingFields.map((n) => <input type="hidden" name={n} value="" data-track-field />)}
   <p class="hp" aria-hidden="true"><label>No llenar este campo <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
 
   <div class="lead__head">
@@ -104,6 +103,10 @@ const serviceOptions = ['Redes de comunicaciones', 'Ciberseguridad', 'Seguridad 
       <input type="hidden" name="mensaje" value="" />
     </>
   )}
+
+  <!-- Campos ocultos al final: el correo de Netlify lista los campos en el orden del HTML, así empieza por los datos del prospecto. -->
+  <input type="hidden" name="origen" value={source} />
+  {trackingFields.map((n) => <input type="hidden" name={n} value="" data-track-field />)}
 
   <button class="btn btn--block" type="submit">
     <span class="spinner" aria-hidden="true"></span>

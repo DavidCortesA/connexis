@@ -60,7 +60,7 @@ function campaignParams(): Record<string, string> {
 
 async function send(form: HTMLFormElement) {
   const data = new FormData(form);
-  // No se envían los campos ocultos vacíos (UTM sin campaña, mensaje): así el correo de Netlify queda limpio.
+  // No se envían los campos ocultos vacíos (UTM sin campaña, mensaje). Netlify igual los lista en el correo.
   form.querySelectorAll<HTMLInputElement>('input[type="hidden"]').forEach((el) => {
     if (!el.value && el.name !== 'form-name') data.delete(el.name);
   });
