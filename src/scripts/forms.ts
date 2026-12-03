@@ -40,8 +40,30 @@ function validate(form: HTMLFormElement) {
   return errors;
 }
 
+const TRACK_KEY = 'cx-utm';
+
+/** Lee los parámetros de campaña de la URL (UTM y gclid de Google Ads) y los conserva durante la sesión. */
+function campaignParams(): Record<string, string> {
+  const found: Record<string, string> = {};
+  try {
+    const q = new URLSearchParams(location.search);
+    for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid']) {
+      const v = q.get(k);
+      if (v) found[k] = v.slice(0, 200);
+    }
+  } catch {}
+  try {
+    if (Object.keys(found).length) { sessionStorage.setItem(TRACK_KEY, JSON.stringify(found)); return found; }
+    return JSON.parse(sessionStorage.getItem(TRACK_KEY) || '{}');
+  } catch { return found; }
+}
+
 async function send(form: HTMLFormElement) {
   const data = new FormData(form);
+  // No se envían los campos ocultos vacíos (UTM sin campaña, mensaje): así el correo de Netlify queda limpio.
+  form.querySelectorAll<HTMLInputElement>('input[type="hidden"]').forEach((el) => {
+    if (!el.value && el.name !== 'form-name') data.delete(el.name);
+  });
   const endpoint = form.dataset.endpoint;
   if (endpoint) {
     const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
@@ -66,6 +88,8 @@ export function formatPhone(value: string) {
 export function initLeadForms() {
   document.querySelectorAll<HTMLFormElement>('form[data-lead-form]:not([data-ready])').forEach((form) => {
     form.dataset.ready = '1';
+    const campaign = campaignParams();
+    form.querySelectorAll<HTMLInputElement>('input[data-track-field]').forEach((el) => { el.value = campaign[el.name] ?? ''; });
     const summary = form.querySelector<HTMLElement>('[data-summary]')!;
     const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     const label = btn.querySelector<HTMLElement>('[data-btn-label]')!;

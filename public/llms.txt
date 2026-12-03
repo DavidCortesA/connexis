@@ -17,7 +17,7 @@
 - [Ciberseguridad](https://connexis.mx/servicios/ciberseguridad): firewall perimetral, prevención de intrusos (IPS), listas de control de acceso, protección contra malware, pruebas de penetración (hacking ético) y análisis de vulnerabilidades.
 - [Seguridad electrónica](https://connexis.mx/servicios/seguridad-electronica): cámaras de seguridad, alarmas, control de acceso, cercos eléctricos y monitoreo para oficinas, comercios, clínicas, bodegas y plantas.
 - Cableado estructurado UTP y enlaces de fibra óptica se ofrecen dentro del servicio de redes de comunicaciones y en proyectos de infraestructura.
-- [Diagnóstico Integral de Ciberseguridad](https://connexis.mx/evaluacion): identificación de activos, análisis de vulnerabilidades, revisión de configuraciones críticas y priorización de riesgos; entrega resumen ejecutivo, reporte técnico, plan de remediación priorizado y presentación de resultados. No sustituye una auditoría exhaustiva ni una prueba de penetración.
+- [Solicitar servicio de redes](https://connexis.mx/evaluacion): página de solicitud del servicio de redes de comunicaciones, con formulario corto de contacto.
 
 <!-- ETAPA 3 · Blog (activar al publicar los artículos)
 ## Guías
@@ -39,7 +39,7 @@
 
 - [Inicio](https://connexis.mx/)
 - [Servicios](https://connexis.mx/servicios)
-- [Evaluación de ciberseguridad](https://connexis.mx/evaluacion)
+- [Solicitar servicio de redes](https://connexis.mx/evaluacion)
 - [Contacto](https://connexis.mx/contacto)
 - [Aviso de privacidad](https://connexis.mx/aviso-privacidad)
 

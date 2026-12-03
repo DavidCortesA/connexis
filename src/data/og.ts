@@ -20,7 +20,7 @@ export const OG_PAGES: OgPage[] = [
   { slug: 'servicios-redes-empresariales', path: '/servicios/redes-empresariales', eyebrow: 'Redes e infraestructura de comunicaciones', title: 'Redes empresariales confiables para mantener su negocio conectado', photo: 'cables-utp-patch-panel' },
   { slug: 'servicios-ciberseguridad', path: '/servicios/ciberseguridad', eyebrow: 'Ciberseguridad', title: 'Proteja la información de su empresa antes de que alguien más la encuentre', photo: 'sala-servidores-cableado-red' },
   { slug: 'servicios-seguridad-electronica', path: '/servicios/seguridad-electronica', eyebrow: 'Seguridad electrónica', title: 'Vea, controle y registre quién entra a su empresa, a cualquier hora', photo: 'camaras-videovigilancia' },
-  { slug: 'evaluacion', path: '/evaluacion', eyebrow: 'Diagnóstico integral de ciberseguridad', title: 'Proteja su empresa antes de sufrir un ciberataque', photo: 'panel-led-ciberseguridad' },
+  { slug: 'evaluacion', path: '/evaluacion', eyebrow: 'Redes e infraestructura de comunicaciones', title: 'Redes empresariales confiables para mantener su negocio conectado', photo: 'cables-red-azules-conectados' },
   { slug: 'contacto', path: '/contacto', eyebrow: 'Contacto', title: 'Hablemos de la seguridad de su empresa' },
   { slug: 'aviso-privacidad', path: '/aviso-privacidad', eyebrow: 'Legal', title: 'Aviso de privacidad integral' },
   { slug: 'terminos', path: '/terminos', eyebrow: 'Legal', title: 'Términos y condiciones del sitio' },

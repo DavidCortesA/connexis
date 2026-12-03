@@ -84,7 +84,7 @@ export const GET: APIRoute = () => {
     `- [Inicio](${url('/')})`,
     `- [Servicios](${url('/servicios')})`,
     ...services.map((s) => `- [${s.name}](${url(`/servicios/${s.slug}`)})`),
-    `- [Diagnóstico integral de ciberseguridad](${url('/evaluacion')})`,
+    `- [Solicitar servicio de redes](${url('/evaluacion')})`,
     `- [Contacto](${url('/contacto')})`,
     `- [Aviso de privacidad](${url('/aviso-privacidad')})`,
     '',
