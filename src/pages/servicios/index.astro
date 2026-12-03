@@ -77,7 +77,8 @@ const faqs = [
   .intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(24px, 5vw, 72px); align-items: end; }
   .intro .lead { margin-top: 20px; }
   @media (max-width: 899px) { .intro { grid-template-columns: 1fr; } }
-  .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  /* La primera tarjeta ocupa todo el ancho y las 2 últimas, la mitad cada una (6/12), sin hueco vacío. */
+  .pillars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .pillars .pillar:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; }
   .pillars .pillar:first-child :global(.photo) { aspect-ratio: auto !important; height: 100%; }
   .pillar { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
