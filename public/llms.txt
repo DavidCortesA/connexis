@@ -13,7 +13,7 @@
 
 ## Servicios
 
-- [Redes de comunicaciones](https://connexis.mx/servicios/redes-empresariales): diseño de redes cableadas e inalámbricas, estudio de cobertura Wi‑Fi, estabilidad, segmentación por VLAN, monitoreo y mantenimiento.
+- [Redes de comunicaciones](https://connexis.mx/servicios/redes-empresariales): redes empresariales LAN (routers, switches, VLAN), redes Wi‑Fi empresariales, interconexión de sucursales, cableado estructurado y fibra óptica, y diagnóstico y optimización de redes.
 - [Ciberseguridad](https://connexis.mx/servicios/ciberseguridad): firewall perimetral, prevención de intrusos (IPS), listas de control de acceso, protección contra malware, pruebas de penetración (hacking ético) y análisis de vulnerabilidades.
 - [Seguridad electrónica](https://connexis.mx/servicios/seguridad-electronica): cámaras de seguridad, alarmas, control de acceso, cercos eléctricos y monitoreo para oficinas, comercios, clínicas, bodegas y plantas.
 - También instalan cableado estructurado y fibra óptica como parte de proyectos de infraestructura.

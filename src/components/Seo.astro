@@ -3,6 +3,7 @@ import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import { SITE, ENV, fullAddress, cleanPath } from '../data/site';
 import type { Faq } from '../data/services';
+import { ogPageFor } from '../data/og';
 
 export type Crumb = { name: string; href: string };
 export interface Props {
@@ -28,9 +29,11 @@ if (import.meta.env.DEV) {
 const path = cleanPath(Astro.url.pathname);
 const canonical = `${SITE.url}${path}`;
 
-// Imagen OG: la de la página recortada a 1200x630, o la imagen por defecto de la marca.
-let ogImage = `${SITE.url}/og-default.jpg`;
-if (image) {
+// Imagen OG: la propia de la página (public/og/<slug>.jpg, ver src/data/og.ts); si no tiene,
+// la foto de la página recortada a 1200x630 o la imagen por defecto de la marca.
+const ogPage = ogPageFor(path);
+let ogImage = ogPage ? `${SITE.url}/og/${ogPage.slug}.jpg` : `${SITE.url}/og-default.jpg`;
+if (!ogPage && image) {
   const og = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
   ogImage = new URL(og.src, SITE.url).href;
 }
@@ -124,6 +127,14 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
 {ENV.gscVerification && <meta name="google-site-verification" content={ENV.gscVerification} />}
 
+<!-- GEO: ubicación del negocio (buscadores locales, mapas y asistentes de IA) -->
+<link rel="alternate" hreflang={SITE.lang} href={canonical} />
+<link rel="alternate" hreflang="x-default" href={canonical} />
+<meta name="geo.region" content={SITE.address.regionIso} />
+<meta name="geo.placename" content={`${SITE.address.locality}, ${SITE.address.region}`} />
+<meta name="geo.position" content={`${SITE.geo.lat};${SITE.geo.lng}`} />
+<meta name="ICBM" content={`${SITE.geo.lat}, ${SITE.geo.lng}`} />
+
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={SITE.name} />
 <meta property="og:locale" content={SITE.locale} />
@@ -133,7 +144,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 <meta property="og:image" content={ogImage} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content={imageAlt || `${SITE.name}: ${SITE.tagline}`} />
+<meta property="og:image:alt" content={ogPage ? `${ogPage.title} · ${SITE.name}` : imageAlt || `${SITE.name}: ${SITE.tagline}`} />
 {article && <meta property="article:published_time" content={article.published} />}
 {article && <meta property="article:modified_time" content={article.updated} />}
 <meta name="twitter:card" content="summary_large_image" />

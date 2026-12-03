@@ -6,6 +6,8 @@ export const SITE = {
   name: 'ConneXis',
   legalName: 'ConneXis', // CONFIRMAR razón social para el aviso de privacidad
   url: (import.meta.env.PUBLIC_SITE_URL || 'https://connexis.mx').replace(/\/$/, ''),
+  // Color de la barra del navegador en celular (meta theme-color y site.webmanifest). Azul de la marca.
+  themeColor: '#1E6CC4',
   locale: 'es_MX',
   lang: 'es-MX',
   tagline: 'Redes, ciberseguridad y seguridad electrónica para PyMEs en Monterrey',
@@ -22,6 +24,7 @@ export const SITE = {
     locality: 'San Nicolás de los Garza',
     region: 'Nuevo León',
     regionCode: 'N.L.',
+    regionIso: 'MX-NLE', // ISO 3166-2 (geo.region)
     postalCode: '66473',
     country: 'MX',
   },

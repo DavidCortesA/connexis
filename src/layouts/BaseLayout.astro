@@ -42,7 +42,7 @@ const { variant = 'default', shareTitle, mobileCta, showShare = true, ...seo } =
       try { if (sessionStorage.getItem('cx-loaded')) document.documentElement.classList.add('cx-skip-loader'); } catch (e) {}
     </script>
     <Seo {...seo} />
-    <meta name="theme-color" content="#0A0D10" />
+    <meta name="theme-color" content={SITE.themeColor} />
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
