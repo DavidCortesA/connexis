@@ -53,10 +53,12 @@ export const services: Service[] = [
     metaDescription:
       'Diseño e instalación de redes cableadas e inalámbricas para empresas en Monterrey: cobertura Wi‑Fi, estabilidad, segmentación y mantenimiento.',
     intent: 'Comercial-local: "redes de comunicaciones Monterrey", "redes empresariales Monterrey", "instalación de red wifi para empresa".',
-    eyebrow: 'Redes de comunicaciones',
-    h1: 'Una red que no se cae, cubre todo el espacio y separa lo que debe ir separado',
+    // La página /servicios/redes-empresariales tiene su propio diseño (src/pages/servicios/redes-empresariales.astro)
+    // con los textos del cliente; tldr, comparison, scenarios, process y faqs de este servicio ya no se muestran allí.
+    eyebrow: 'Redes e infraestructura de comunicaciones',
+    h1: 'Redes empresariales confiables para mantener su negocio conectado',
     lead:
-      'Diseñamos, instalamos y optimizamos redes cableadas e inalámbricas que garantizan una conectividad estable, rápida y segura en oficinas e industrias de Monterrey. Cada dispositivo queda conectado de manera eficiente para maximizar la productividad, porque una empresa bien conectada es más competitiva y tiene mayor potencial de crecimiento.',
+      'Diseñamos, implementamos y optimizamos redes empresariales para mejorar la conectividad, el rendimiento y la comunicación entre los dispositivos y sistemas de su empresa.',
     tldr: [
       'Qué es: diseño e instalación de la red cableada y Wi‑Fi de su empresa.',
       'Para quién: empresas con zonas sin señal, caídas frecuentes o que se mudan o crecen.',
@@ -70,7 +72,7 @@ export const services: Service[] = [
     image2Alt: 'Switch de red en rack con cables de fibra óptica amarillos conectados',
     homeText: 'Diseñamos, configuramos e instalamos la red en empresas que necesitan redes estables, eficientes y confiables.',
     homeCta: 'Conocer soluciones de redes',
-    cta: 'Solicitar diagnóstico de red',
+    cta: 'Solicitar servicio de redes',
     formValue: 'Redes de comunicaciones',
     risks: [
       { icon: 'Signal', title: 'Zonas sin señal', text: 'Puntos de acceso domésticos o mal ubicados dejan áreas completas sin Wi‑Fi estable.' },
