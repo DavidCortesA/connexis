@@ -16,7 +16,7 @@
 - [Redes de comunicaciones](https://connexis.mx/servicios/redes-empresariales): redes empresariales LAN (routers, switches, VLAN), redes Wi‑Fi empresariales, interconexión de sucursales, cableado estructurado y fibra óptica, y diagnóstico y optimización de redes.
 - [Ciberseguridad](https://connexis.mx/servicios/ciberseguridad): firewall perimetral, prevención de intrusos (IPS), listas de control de acceso, protección contra malware, pruebas de penetración (hacking ético) y análisis de vulnerabilidades.
 - [Seguridad electrónica](https://connexis.mx/servicios/seguridad-electronica): cámaras de seguridad, alarmas, control de acceso, cercos eléctricos y monitoreo para oficinas, comercios, clínicas, bodegas y plantas.
-- También instalan cableado estructurado y fibra óptica como parte de proyectos de infraestructura.
+- Cableado estructurado UTP y enlaces de fibra óptica se ofrecen dentro del servicio de redes de comunicaciones y en proyectos de infraestructura.
 - [Diagnóstico Integral de Ciberseguridad](https://connexis.mx/evaluacion): identificación de activos, análisis de vulnerabilidades, revisión de configuraciones críticas y priorización de riesgos; entrega resumen ejecutivo, reporte técnico, plan de remediación priorizado y presentación de resultados. No sustituye una auditoría exhaustiva ni una prueba de penetración.
 
 <!-- ETAPA 3 · Blog (activar al publicar los artículos)
@@ -26,6 +26,14 @@
 - [¿Qué es segmentar la red de una empresa y qué conviene separar?](https://connexis.mx/blog/segmentacion-red-empresarial)
 - [Cómo elegir un sistema de videovigilancia para su empresa](https://connexis.mx/blog/videovigilancia-empresas)
 -->
+
+## Respuestas rápidas
+
+- ¿Qué es ConneXis? Una empresa de soluciones tecnológicas empresariales en Monterrey, Nuevo León: redes de comunicaciones, ciberseguridad y seguridad electrónica para PyMEs.
+- ¿Dónde está y a quién atiende? Oficina en San Nicolás de los Garza, N.L.; atiende empresas en Monterrey y su área metropolitana, con servicio en sitio.
+- ¿Cómo se contrata? Se deja una solicitud en https://connexis.mx/contacto o por WhatsApp (+52 8129129134); un especialista responde y agenda un diagnóstico o visita.
+- ¿Cuándo atienden? Lunes a viernes, de 9:00 a 18:00.
+- ¿Qué resuelve el servicio de redes? Wi-Fi con zonas sin cobertura, lentitud, redes sin segmentación, infraestructura que no alcanza al crecimiento y comunicación entre sucursales.
 
 ## Páginas útiles
 
@@ -37,5 +45,6 @@
 
 ## Optional
 
+- [Contenido completo del sitio en un solo archivo](https://connexis.mx/llms-full.txt)
 - [Sitemap](https://connexis.mx/sitemap-index.xml)
 <!-- ETAPA 3 · - [Blog](https://connexis.mx/blog) -->

@@ -4,17 +4,40 @@
 User-agent: *
 Allow: /
 
-# Asistentes de IA: pueden leer el contenido público (resumen en /llms.txt)
+# Asistentes y buscadores de IA: pueden leer el contenido público para citar a ConneXis en sus respuestas.
+# Resumen en /llms.txt y contenido completo en /llms-full.txt
+# OpenAI (entrenamiento, búsqueda de ChatGPT y navegación pedida por un usuario)
 User-agent: GPTBot
 Allow: /
 
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic (entrenamiento, búsqueda de Claude y navegación pedida por un usuario)
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Perplexity
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
+# Google (Gemini y funciones de IA) y Apple (Apple Intelligence)
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://connexis.mx/sitemap-index.xml

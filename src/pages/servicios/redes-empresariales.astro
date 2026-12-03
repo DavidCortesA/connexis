@@ -7,7 +7,8 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
 import Photo from '../../components/Photo.astro';
 import LeadForm from '../../components/LeadForm.astro';
-import { getService, type IconName } from '../../data/services';
+import { getService } from '../../data/services';
+import { redesIntro, redesProblemas as problemas, redesSoluciones as soluciones, redesBeneficios as beneficios } from '../../data/redes';
 import { services } from '../../data/services';
 import { SITE, whatsappUrl } from '../../data/site';
 import { img } from '../../data/images';
@@ -18,55 +19,6 @@ const crumbs = [
   { name: 'Inicio', href: '/' },
   { name: 'Servicios', href: '/servicios' },
   { name: s.name, href: `/servicios/${s.slug}` },
-];
-
-const problemas: { icon: IconName; title: string; text: string }[] = [
-  { icon: 'Signal', title: 'Wi-Fi deficiente', text: 'Zonas sin cobertura o señal inestable.' },
-  { icon: 'Gauge', title: 'Lentitud en la red', text: 'Problemas de rendimiento y conectividad.' },
-  { icon: 'Split', title: 'Redes desorganizadas', text: 'Dispositivos y usuarios sin una segmentación adecuada.' },
-  { icon: 'Server', title: 'Infraestructura insuficiente', text: 'Equipos que ya no responden al crecimiento de la empresa.' },
-  { icon: 'Building2', title: 'Problemas entre sucursales', text: 'Dificultades para comunicar diferentes ubicaciones.' },
-];
-
-const soluciones: { icon: IconName; title: string; text: string; items: string[] }[] = [
-  {
-    icon: 'Network',
-    title: 'Redes LAN y configuración de equipos',
-    text: 'Diseño, implementación y configuración de redes empresariales mediante routers y switches.',
-    items: ['Redes LAN.', 'Configuración de routers y switches.', 'Direccionamiento IP y subredes.', 'Enrutamiento y switching.', 'Segmentación mediante VLAN.'],
-  },
-  {
-    icon: 'Wifi',
-    title: 'Redes Wi-Fi empresariales',
-    text: 'Implementación y optimización de redes inalámbricas para mejorar la cobertura y conectividad de sus instalaciones.',
-    items: ['Instalación y configuración de puntos de acceso.', 'Evaluación de cobertura inalámbrica.', 'Planeación de redes Wi-Fi.', 'Optimización de señal y rendimiento.'],
-  },
-  {
-    icon: 'Router',
-    title: 'Interconexión de sucursales',
-    text: 'Soluciones para conectar oficinas, sucursales y diferentes instalaciones de una organización.',
-    items: ['Conectividad entre ubicaciones.', 'Configuración de equipos de comunicación.', 'Evaluación de alternativas de interconexión.'],
-  },
-  {
-    icon: 'Cable',
-    title: 'Cableado estructurado y fibra óptica',
-    text: 'Infraestructura física para conectar equipos y dispositivos de red.',
-    items: ['Cableado estructurado UTP.', 'Instalación y organización de racks.', 'Patch panels y puntos de red.', 'Enlaces de fibra óptica.'],
-  },
-  {
-    icon: 'Gauge',
-    title: 'Diagnóstico y optimización de redes',
-    text: 'Identificación de problemas y oportunidades de mejora en infraestructuras existentes.',
-    items: ['Diagnóstico de conectividad.', 'Revisión de configuraciones.', 'Identificación de problemas de rendimiento.', 'Optimización de infraestructura.', 'Mantenimiento de redes.'],
-  },
-];
-
-const beneficios: { title: string; text: string }[] = [
-  { title: 'Mayor estabilidad', text: 'Infraestructura correctamente dimensionada y configurada.' },
-  { title: 'Mejor cobertura', text: 'Conectividad inalámbrica adaptada a las instalaciones.' },
-  { title: 'Mayor organización', text: 'Separación y administración de usuarios y dispositivos.' },
-  { title: 'Mejor rendimiento', text: 'Identificación y solución de problemas de conectividad.' },
-  { title: 'Capacidad de crecimiento', text: 'Infraestructura preparada para nuevas necesidades.' },
 ];
 
 const serviceSchema = {
@@ -116,9 +68,9 @@ const serviceSchema = {
     <div class="wrap">
       <div class="section-head" data-reveal>
         <p class="eyebrow">Problemas que resolvemos</p>
-        <h2 id="problemas">¿Su red está respondiendo a las necesidades de su empresa?</h2>
-        <p class="muted">Una infraestructura de red inadecuada puede provocar interrupciones, lentitud y problemas de conectividad que afectan las operaciones.</p>
-        <p class="muted">En ConneXis podemos ayudarle a resolver situaciones como:</p>
+        <h2 id="problemas">{redesIntro.problemasTitulo}</h2>
+        <p class="muted">{redesIntro.problemasTexto}</p>
+        <p class="muted">{redesIntro.problemasLista}</p>
       </div>
       <ul class="grid g3">
         {problemas.map((r, i) => (
@@ -136,7 +88,7 @@ const serviceSchema = {
     <div class="wrap">
       <div class="section-head" data-reveal>
         <p class="eyebrow">Soluciones de redes de comunicaciones</p>
-        <h2 id="soluciones">Soluciones de conectividad e infraestructura para su empresa</h2>
+        <h2 id="soluciones">{redesIntro.solucionesTitulo}</h2>
       </div>
       <ol class="grid g3 numbered">
         {soluciones.map((x, i) => (
@@ -159,7 +111,7 @@ const serviceSchema = {
       <Photo name={s.image2} alt={s.image2Alt} ratio="4/5" sizes="(min-width: 900px) 40vw, 100vw" />
       <div data-reveal>
         <p class="eyebrow">Beneficios</p>
-        <h2 id="beneficios">Una red preparada para las necesidades de su negocio</h2>
+        <h2 id="beneficios">{redesIntro.beneficiosTitulo}</h2>
         <ul class="benefits__list">
           {beneficios.map((b) => (
             <li><Icon name="CircleCheck" /><div><h3>{b.title}</h3><p>{b.text}</p></div></li>

@@ -45,7 +45,7 @@
       ]
     },
     {
-      "source": "/(llms.txt|robots.txt)",
+      "source": "/(llms.txt|llms-full.txt|robots.txt)",
       "headers": [
         {
           "key": "Content-Type",
