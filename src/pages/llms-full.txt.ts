@@ -5,6 +5,7 @@ import type { APIRoute } from 'astro';
 import { SITE, fullAddress } from '../data/site';
 import { services, mentionOnly } from '../data/services';
 import { redesIntro, redesProblemas, redesSoluciones, redesBeneficios } from '../data/redes';
+import { ciberIntro, ciberRiesgos, ciberSoluciones, ciberMejorar, ciberBeneficios } from '../data/ciberseguridad';
 
 const url = (path: string) => `${SITE.url}${path}`;
 
@@ -24,6 +25,28 @@ function servicioRedes() {
     ...redesSoluciones.flatMap((x) => [`#### ${x.title}`, x.text, ...x.items.map((i) => `- ${i}`), '']),
     `**${redesIntro.beneficiosTitulo}**`,
     ...redesBeneficios.map((b) => `- ${b.title}: ${b.text}`),
+  ].join('\n');
+}
+
+function servicioCiberseguridad() {
+  const s = services.find((x) => x.slug === 'ciberseguridad')!;
+  return [
+    `### ${s.name}`,
+    `Página: ${url(`/servicios/${s.slug}`)}`,
+    '',
+    `${s.h1}. ${s.lead}`,
+    '',
+    `**${ciberIntro.riesgosTitulo}**`,
+    ...ciberRiesgos.map((r) => `- ${r.title}: ${r.text}`),
+    '',
+    `**${ciberIntro.solucionesTitulo}**`,
+    '',
+    ...ciberSoluciones.flatMap((x) => [`#### ${x.title}`, x.text, '']),
+    `**${ciberIntro.mejorarTitulo}**`,
+    ...ciberMejorar.map((m) => `- ${m}`),
+    '',
+    `**${ciberIntro.beneficiosTitulo}**`,
+    ...ciberBeneficios.map((b) => `- ${b.title}: ${b.text}`),
   ].join('\n');
 }
 
@@ -72,7 +95,7 @@ export const GET: APIRoute = () => {
     '',
     servicioRedes(),
     '',
-    servicioGenerico('ciberseguridad'),
+    servicioCiberseguridad(),
     '',
     servicioGenerico('seguridad-electronica'),
     '',

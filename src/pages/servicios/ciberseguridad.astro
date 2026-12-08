@@ -1,0 +1,172 @@
+---
+// Página de Ciberseguridad, con los textos entregados por el cliente.
+// Estructura: hero → riesgos comunes → soluciones → qué buscamos mejorar → beneficios → contacto y formulario.
+// Sustituye a la plantilla genérica [slug].astro solo para este servicio.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { getService, services } from '../../data/services';
+import { ciberIntro, ciberRiesgos as riesgos, ciberSoluciones as soluciones, ciberMejorar as mejorar, ciberBeneficios as beneficios } from '../../data/ciberseguridad';
+import { SITE, whatsappUrl } from '../../data/site';
+import { img } from '../../data/images';
+
+const s = getService('ciberseguridad');
+const others = services.filter((x) => x.slug !== s.slug);
+const crumbs = [
+  { name: 'Inicio', href: '/' },
+  { name: 'Servicios', href: '/servicios' },
+  { name: s.name, href: `/servicios/${s.slug}` },
+];
+
+const serviceSchema = {
+  '@type': 'Service',
+  '@id': `${SITE.url}/servicios/${s.slug}#servicio`,
+  name: s.name,
+  serviceType: s.name,
+  description: s.metaDescription,
+  provider: { '@id': `${SITE.url}/#negocio` },
+  areaServed: SITE.areaServed.map((c) => ({ '@type': 'City', name: c })),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: `${s.name}: soluciones`,
+    itemListElement: soluciones.map((i) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: i.title, description: i.text } })),
+  },
+};
+---
+<BaseLayout
+  title={s.metaTitle}
+  description={s.metaDescription}
+  shareTitle={s.h1}
+  image={img(s.image)}
+  imageAlt={s.imageAlt}
+  breadcrumbs={crumbs}
+  schema={[serviceSchema]}
+  mobileCta={{ href: '#solicitud', label: 'Cotizar' }}
+>
+  <section class="s-hero" aria-labelledby="s-title">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <div class="s-hero__grid">
+        <div data-hero>
+          <p class="eyebrow">{s.eyebrow}</p>
+          <h1 id="s-title">{s.h1}.</h1>
+          <p class="lead"><strong>{ciberIntro.leadTitulo}</strong> {ciberIntro.leadTexto}</p>
+          <div class="btn-row">
+            <a class="btn" href="#solicitud" data-track="cta_click" data-track-loc={`servicio-${s.slug}-hero`}>{s.cta} <Icon name="ArrowRight" class="i-arrow" /></a>
+            <a class="btn btn--ghost" href={whatsappUrl(`Hola ConneXis, me interesa ${s.name.toLowerCase()} para mi empresa.`)} target="_blank" rel="noopener" data-track="click_whatsapp" data-track-loc={`servicio-${s.slug}-hero`}><Icon name="WhatsApp" /> WhatsApp<span class="sr-only"> (abre en otra pestaña)</span></a>
+          </div>
+        </div>
+        <Photo name={s.image} alt={s.imageAlt} eager tint ratio="4/3" sizes="(min-width: 900px) 45vw, 100vw" class="s-hero__photo" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="riesgos">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">El problema</p>
+        <h2 id="riesgos">{ciberIntro.riesgosTitulo}</h2>
+      </div>
+      <ul class="grid g3">
+        {riesgos.map((r, i) => (
+          <li class="card" data-reveal style={`--i:${i}`}>
+            <span class="icon-chip icon-chip--warn"><Icon name={r.icon} /></span>
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="soluciones">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 id="soluciones">{ciberIntro.solucionesTitulo}</h2>
+      </div>
+      <ol class="grid g2 numbered">
+        {soluciones.map((x, i) => (
+          <li class="card card--hover" data-reveal style={`--i:${i}`}>
+            <span class="numbered__n num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="icon-chip"><Icon name={x.icon} /></span>
+            <h3>{x.title}</h3>
+            <p>{x.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="mejorar">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 id="mejorar">{ciberIntro.mejorarTitulo}</h2>
+      </div>
+      <ul class="grid g2 goals">
+        {mejorar.map((m, i) => (
+          <li class="goals__item" data-reveal style={`--i:${i}`}><Icon name="CircleCheck" /><span>{m}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="beneficios">
+    <div class="wrap benefits">
+      <Photo name={s.image2} alt={s.image2Alt} ratio="4/5" sizes="(min-width: 900px) 40vw, 100vw" />
+      <div data-reveal>
+        <p class="eyebrow">Beneficios</p>
+        <h2 id="beneficios">{ciberIntro.beneficiosTitulo}</h2>
+        <ul class="benefits__list">
+          {beneficios.map((b) => (
+            <li><Icon name="CircleCheck" /><div><h3>{b.title}</h3><p>{b.text}</p></div></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="solicitud" aria-labelledby="sol-title">
+    <div class="wrap sol">
+      <div data-reveal>
+        <p class="eyebrow">Solicitud</p>
+        <h2 id="sol-title">{s.cta}</h2>
+        <p class="muted">Déjenos sus datos y un especialista en {s.name.toLowerCase()} le contactará a la brevedad.</p>
+        <a class="btn btn--wa" href={whatsappUrl(`Hola ConneXis, me interesa ${s.name.toLowerCase()}.`)} target="_blank" rel="noopener" data-track="click_whatsapp" data-track-loc={`servicio-${s.slug}-form`}><Icon name="WhatsApp" /> Prefiero WhatsApp<span class="sr-only"> (abre en otra pestaña)</span></a>
+        <p class="sol__others">También le puede interesar: {others.map((o) => <a href={`/servicios/${o.slug}`}>{o.name}</a>)}</p>
+      </div>
+      <LeadForm id={`form-${s.slug}`} variant="full" service={s.formValue} source={`servicio-${s.slug}`} title="Sus datos" subtitle="Le contactamos para agendar la visita." submitLabel="Enviar solicitud" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .s-hero { padding-block: clamp(28px, 4vw, 48px) clamp(40px, 6vw, 72px); }
+  .s-hero__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .s-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); }
+  .s-hero .lead { margin: 20px 0 30px; }
+  .s-hero .lead strong { color: var(--text); font-weight: 600; }
+  @media (max-width: 899px) { .s-hero__grid { grid-template-columns: 1fr; } }
+  .grid { list-style: none; }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 899px) { .g3 { grid-template-columns: 1fr; } }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 699px) { .g2 { grid-template-columns: 1fr; } }
+  .icon-chip--warn { background: rgba(91, 200, 220, 0.1); color: var(--cyan); }
+  .numbered__n { position: absolute; top: 20px; right: 22px; color: var(--faint); font-size: 0.85rem; }
+  .goals__item { display: grid; grid-template-columns: 24px 1fr; gap: 14px; align-items: start; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-weight: 500; }
+  .goals__item :global(svg) { color: var(--lime); margin-top: 2px; }
+  .benefits { display: grid; grid-template-columns: 0.8fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .benefits__list { list-style: none; display: grid; gap: 10px; margin-top: 28px; }
+  .benefits__list li { display: grid; grid-template-columns: 24px 1fr; gap: 14px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .benefits__list :global(svg) { color: var(--lime); margin-top: 2px; }
+  .benefits__list h3 { font-size: 1.05rem; margin: 0 0 4px; }
+  .benefits__list p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  @media (max-width: 899px) { .benefits { grid-template-columns: 1fr; } }
+  .sol { display: grid; grid-template-columns: 1fr minmax(0, 480px); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .sol p.muted { margin: 16px 0 24px; }
+  .sol__others { margin-top: 32px; color: var(--muted); display: flex; gap: 6px 14px; flex-wrap: wrap; }
+  .sol__others a { color: var(--lime); }
+  @media (max-width: 899px) { .sol { grid-template-columns: 1fr; } }
+</style>

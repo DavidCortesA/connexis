@@ -52,7 +52,7 @@ Requiere Node 22.23 o superior (ver `.nvmrc`).
 |---|---|---|
 | Página principal | `/` | Presentar a ConneXis y llevar a solicitar un diagnóstico |
 | Servicios (hub) | `/servicios` | Elegir servicio |
-| Ciberseguridad | `/servicios/ciberseguridad` | Solicitar evaluación de seguridad |
+| Ciberseguridad | `/servicios/ciberseguridad` | Solicitar servicio de ciberseguridad |
 | Redes de comunicaciones | `/servicios/redes-empresariales` | Solicitar diagnóstico o cotización de red |
 | Seguridad electrónica | `/servicios/seguridad-electronica` | Solicitar visita o asesoría |
 | Landing Google Ads | `/evaluacion` | Un solo objetivo: solicitar el servicio de redes, con formulario de 3 campos (sin menú, `noindex`). Guarda UTM y `gclid` de la URL en cada envío |

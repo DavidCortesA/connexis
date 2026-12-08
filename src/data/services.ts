@@ -131,10 +131,11 @@ export const services: Service[] = [
     metaDescription:
       'Firewall perimetral, IPS, protección de endpoints y análisis de vulnerabilidades para PyMEs en Monterrey. Evaluación inicial y plan en lenguaje claro.',
     intent: 'Comercial-local: "ciberseguridad para empresas Monterrey", "empresa de ciberseguridad PyME".',
+    // La página /servicios/ciberseguridad tiene su propio diseño (src/pages/servicios/ciberseguridad.astro)
+    // con los textos del cliente (src/data/ciberseguridad.ts); tldr, comparison, scenarios, process y faqs ya no se muestran allí.
     eyebrow: 'Ciberseguridad',
     h1: 'Proteja la información de su empresa antes de que alguien más la encuentre',
-    lead:
-      'Implementamos dispositivos de defensa perimetral como firewalls, prevención de intrusos (IPS), listas de control de acceso (ACL) y protección contra malware para garantizar la disponibilidad, integridad y confidencialidad de sus datos. Empezamos con un diagnóstico y lo implementamos sin detener su operación.',
+    lead: 'Identifique vulnerabilidades y fortalezca la seguridad de su empresa. Ayudamos a las empresas a identificar riesgos, evaluar sus vulnerabilidades y mejorar la protección de sus redes, sistemas y dispositivos.',
     tldr: [
       'Qué es: un servicio integral para proteger red, equipos y datos de su empresa.',
       'Para quién: PyMEs de 5 a 250 usuarios en Monterrey y su área metropolitana.',
@@ -148,7 +149,7 @@ export const services: Service[] = [
     image2Alt: 'Circuito iluminado en tonos verde azulado sobre fondo oscuro',
     homeText: 'Identificamos riesgos e implementamos la tecnología necesaria para proteger la información y la operación de su empresa.',
     homeCta: 'Conocer soluciones de ciberseguridad',
-    cta: 'Solicitar evaluación de seguridad',
+    cta: 'Solicitar servicio de ciberseguridad',
     formValue: 'Ciberseguridad',
     risks: [
       { icon: 'Mail', title: 'Correos y archivos maliciosos', text: 'Un adjunto o enlace falso basta para instalar malware en un equipo y propagarlo a la red.' },

@@ -17,8 +17,8 @@ import { SITE, whatsappUrl } from '../../data/site';
 import { img } from '../../data/images';
 
 export function getStaticPaths() {
-  // redes-empresariales tiene página propia (redes-empresariales.astro) con el contenido del cliente.
-  return services.filter((s) => s.slug !== 'redes-empresariales').map((s) => ({ params: { slug: s.slug }, props: { s } }));
+  // redes-empresariales y ciberseguridad tienen página propia (.astro) con el contenido del cliente.
+  return services.filter((s) => s.slug !== 'redes-empresariales' && s.slug !== 'ciberseguridad').map((s) => ({ params: { slug: s.slug }, props: { s } }));
 }
 const { s } = Astro.props as { s: Service };
 // const related = postsByPillar(s.slug);
