@@ -1,7 +1,7 @@
 ---
 // Intención de búsqueda: comercial-local ("redes de comunicaciones / soluciones tecnológicas para empresas en Monterrey").
 // El primer párrafo responde QUÉ hace ConneXis, PARA QUIÉN y DÓNDE, con CTA visible sin scroll.
-// Enfoque: redes primero, después ciberseguridad (pedido del cliente, nov 2026).
+// Enfoque: redes primero, después ciberseguridad y seguridad electrónica (pedido del cliente, nov 2026).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import Radar from '../components/Radar.astro';
@@ -20,11 +20,12 @@ import { services } from '../data/services';
 //   { key: 'todos', label: 'Todos' },
 //   { key: 'redes-empresariales', label: 'Redes' },
 //   { key: 'ciberseguridad', label: 'Ciberseguridad' },
+//   { key: 'seguridad-electronica', label: 'Seguridad electrónica' },
 // ];
 ---
 <BaseLayout
-  title="Redes y ciberseguridad para empresas | ConneXis"
-  description="Soluciones tecnológicas para empresas en Monterrey: redes de comunicaciones y ciberseguridad para conectar y proteger su negocio."
+  title="Redes, ciberseguridad y seguridad electrónica | ConneXis"
+  description="Soluciones tecnológicas para empresas en Monterrey: redes de comunicaciones, ciberseguridad y seguridad electrónica para conectar y proteger su negocio."
   shareTitle="ConneXis · Tecnología para conectar, proteger y fortalecer su empresa"
   mobileCta={{ href: '#contacto', label: 'Contactar' }}
 >
@@ -34,7 +35,7 @@ import { services } from '../data/services';
       <div class="hero__copy" data-hero>
         <p class="eyebrow">Soluciones tecnológicas empresariales</p>
         <h1 id="hero-title">Tecnología para conectar, proteger y <span class="hl">fortalecer su empresa</span></h1>
-        <p class="lead">Ofrecemos soluciones empresariales en redes e infraestructura de comunicaciones y ciberseguridad.</p>
+        <p class="lead">Ofrecemos soluciones empresariales en redes e infraestructura de comunicaciones, ciberseguridad y seguridad electrónica.</p>
         <div class="btn-row">
           <a class="btn" href="#servicios" data-track="cta_click" data-track-loc="hero">Conocer nuestros servicios <Icon name="ArrowRight" class="i-arrow" /></a>
           <a class="btn btn--light" href="#contacto" data-track="cta_click" data-track-loc="hero-contacto">Contactar a ConneXis</a>
@@ -50,13 +51,13 @@ import { services } from '../data/services';
     </div>
   </section>
 
-  <Marquee label="Soluciones" items={['Redes y Wi‑Fi', 'Segmentación de red', 'Cableado estructurado', 'Fibra óptica', 'Firewall perimetral', 'Prevención de intrusos (IPS)', 'Pruebas de penetración', 'Análisis de vulnerabilidades', 'Hacking ético']} />
+  <Marquee label="Soluciones" items={['Redes y Wi‑Fi', 'Segmentación de red', 'Cableado estructurado', 'Fibra óptica', 'Firewall perimetral', 'Prevención de intrusos (IPS)', 'Pruebas de penetración', 'Análisis de vulnerabilidades', 'Hacking ético', 'Cámaras de seguridad', 'Control de acceso', 'Alarmas']} />
 
   <!-- QUÉ HACE CONNEXIS -->
   <section class="section--tight" aria-labelledby="que-hace">
     <div class="wrap summary" data-reveal>
       <h2 id="que-hace" class="summary__q">¿Qué hace ConneXis por su empresa?</h2>
-      <p class="lead">ConneXis ofrece soluciones tecnológicas a la medida para pequeñas y medianas empresas de Monterrey y su área metropolitana que necesitan seguridad, conectividad y eficiencia para la continuidad del negocio. Desde redes rápidas y estables hasta ciberseguridad, somos su socio para construir un entorno digital seguro, funcional y escalable.</p>
+      <p class="lead">ConneXis ofrece soluciones tecnológicas a la medida para pequeñas y medianas empresas de Monterrey y su área metropolitana que necesitan seguridad, conectividad y eficiencia para la continuidad del negocio. Desde redes rápidas y estables hasta ciberseguridad, control de acceso y videovigilancia, somos su socio para construir un entorno digital seguro, funcional y escalable.</p>
     </div>
   </section>
 
@@ -65,8 +66,8 @@ import { services } from '../data/services';
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Servicios</p>
-        <h2 id="servicios-title">Dos áreas para su <span class="hl">infraestructura tecnológica</span></h2>
-        <p class="muted">ConneXis cuenta con dos áreas principales de servicio para atender diferentes necesidades de infraestructura tecnológica empresarial.</p>
+        <h2 id="servicios-title">Tres áreas para su <span class="hl">infraestructura tecnológica</span></h2>
+        <p class="muted">ConneXis cuenta con tres áreas principales de servicio para atender diferentes necesidades de infraestructura tecnológica empresarial.</p>
       </div>
       <ol class="areas">
         {services.map((s, i) => (
@@ -100,6 +101,7 @@ import { services } from '../data/services';
           <tbody>
             <tr><th scope="row"><a href="/servicios/redes-empresariales">Redes de comunicaciones</a></th><td>Zonas sin Wi‑Fi, caídas, lentitud y una sola red para todo</td><td>Red diseñada, segmentada y escalable</td></tr>
             <tr><th scope="row"><a href="/servicios/ciberseguridad">Ciberseguridad</a></th><td>Virus, accesos indebidos, robo o secuestro de información</td><td>Firewall, IPS, protección de equipos e informe</td></tr>
+            <tr><th scope="row"><a href="/servicios/seguridad-electronica">Seguridad electrónica</a></th><td>Áreas sin vigilancia o accesos con llave compartida</td><td>Cámaras de seguridad, alarmas y control de acceso</td></tr>
           </tbody>
         </table>
       </div>
@@ -175,7 +177,7 @@ import { services } from '../data/services';
         </div>
         <div>
           <p class="lead">Somos un proveedor de soluciones tecnológicas empresariales con presencia en Monterrey y amplia experiencia en el diseño e implementación de soluciones tecnológicas para pequeñas y medianas empresas.</p>
-          <p class="muted">Nos especializamos en redes de comunicaciones y ciberseguridad, con servicios integrales que garantizan conectividad, protección y continuidad operativa. En un mundo cada vez más conectado, la tecnología debe ser su mejor aliada: en ConneXis unimos experiencia, innovación y pasión para ayudar al desarrollo y crecimiento de su negocio.</p>
+          <p class="muted">Nos especializamos en redes de comunicaciones, seguridad electrónica y ciberseguridad, con servicios integrales que garantizan conectividad, protección y continuidad operativa. En un mundo cada vez más conectado, la tecnología debe ser su mejor aliada: en ConneXis unimos experiencia, innovación y pasión para ayudar al desarrollo y crecimiento de su negocio.</p>
         </div>
       </div>
       <div class="nos__mv">
@@ -187,7 +189,7 @@ import { services } from '../data/services';
         <article class="card">
           <span class="icon-chip"><Icon name="Radar" /></span>
           <h3>Nuestra visión</h3>
-          <p>Ser la empresa de tecnología con enfoque en redes de comunicaciones y ciberseguridad para pequeñas y medianas empresas más reconocida en todo México.</p>
+          <p>Ser la empresa de tecnología con enfoque en redes de comunicaciones, seguridad electrónica y ciberseguridad para pequeñas y medianas empresas más reconocida en todo México.</p>
         </article>
       </div>
     </div>
@@ -239,7 +241,7 @@ import { services } from '../data/services';
   .summary .lead { margin: 0; color: var(--text); }
   @media (max-width: 899px) { .summary { grid-template-columns: 1fr; } }
 
-  .areas { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .areas { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .area__link { display: flex; flex-direction: column; height: 100%; text-decoration: none; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; transition: border-color 0.3s, transform 0.4s var(--ease); }
   .area__link:hover { border-color: var(--line-strong); transform: translateY(-3px); }
   .area__link :global(.photo) { border-radius: 0; }

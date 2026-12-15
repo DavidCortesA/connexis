@@ -10,10 +10,10 @@ export const SITE = {
   themeColor: '#1E6CC4',
   locale: 'es_MX',
   lang: 'es-MX',
-  tagline: 'Redes y ciberseguridad para PyMEs en Monterrey',
+  tagline: 'Redes, ciberseguridad y seguridad electrónica para PyMEs en Monterrey',
   slogan: 'Conectamos tu mundo con soluciones inteligentes',
   description:
-    'Soluciones tecnológicas empresariales en redes de comunicaciones y ciberseguridad para pequeñas y medianas empresas en Monterrey y su área metropolitana.',
+    'Soluciones tecnológicas empresariales en redes de comunicaciones, ciberseguridad y seguridad electrónica para pequeñas y medianas empresas en Monterrey y su área metropolitana.',
   phone: '+52 8129129134',
   phoneHref: 'tel:+528129129134',
   whatsapp: '528129129134', // CONFIRMAR que el número tiene WhatsApp Business

@@ -50,6 +50,28 @@ function servicioCiberseguridad() {
   ].join('\n');
 }
 
+function servicioGenerico(slug: string) {
+  const s = services.find((x) => x.slug === slug)!;
+  return [
+    `### ${s.name}`,
+    `Página: ${url(`/servicios/${s.slug}`)}`,
+    '',
+    `${s.h1}. ${s.lead}`,
+    '',
+    '**Qué incluye**',
+    ...s.includes.map((i) => `- ${i.title}: ${i.text}`),
+    '',
+    '**Beneficios**',
+    ...s.benefits.map((b) => `- ${b.title}: ${b.text}`),
+    '',
+    '**Cómo trabajamos**',
+    ...s.process.map((p, i) => `${i + 1}. ${p.title}: ${p.text}`),
+    '',
+    '**Preguntas frecuentes**',
+    ...s.faqs.flatMap((f) => [`- ${f.q}`, `  ${f.a}`]),
+  ].join('\n');
+}
+
 export const GET: APIRoute = () => {
   const body = [
     `# ${SITE.name}: contenido completo del sitio`,
@@ -74,6 +96,8 @@ export const GET: APIRoute = () => {
     servicioRedes(),
     '',
     servicioCiberseguridad(),
+    '',
+    servicioGenerico('seguridad-electronica'),
     '',
     '### Otros servicios de infraestructura',
     ...mentionOnly.map((m) => `- ${m.name}: ${m.text}`),

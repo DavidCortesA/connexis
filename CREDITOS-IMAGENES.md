@@ -14,6 +14,8 @@ Fotografías de [Unsplash](https://unsplash.com) bajo la [Licencia Unsplash](htt
 | almacen-centro-distribucion.jpg | https://images.unsplash.com/photo-1553413077-190dd305871c |
 | recepcion-clinica-hospital.jpg | https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d |
 | planta-industrial-produccion.jpg | https://images.unsplash.com/photo-1610891015188-5369212db097 |
+| equipo-oficina-escritorios.jpg | https://images.unsplash.com/photo-1560264280-88b68371db39 |
 | tecnico-instalando-hardware.jpg | https://images.unsplash.com/photo-1604754742629-3e5728249d73 |
+| camaras-videovigilancia.jpg | https://images.unsplash.com/photo-1496368077930-c1e31b4e5b44 |
 
 Cuando ConneXis entregue fotos reales de instalaciones y proyectos, reemplaza el archivo conservando el nombre (o cambia el nombre en `src/data/*.ts`).

@@ -54,6 +54,22 @@ export const posts: Post[] = [
     updated: '2026-11-13',
     readingMinutes: 6,
   },
+  {
+    slug: 'videovigilancia-empresas',
+    pillar: 'seguridad-electronica',
+    metaTitle: 'Videovigilancia para empresas: cómo elegir el sistema',
+    metaDescription:
+      'Cámaras IP o analógicas, cuántos días grabar, dónde colocarlas y cómo verlas desde el celular sin exponer su red. Guía para empresas en Monterrey.',
+    h1: 'Cómo elegir un sistema de videovigilancia para su empresa',
+    label: 'Cómo elegir videovigilancia',
+    excerpt: 'Cámaras, grabación, ubicación y acceso remoto seguro, explicado sin tecnicismos.',
+    intent: 'Informacional-comercial: "cámaras de seguridad para empresas", "cámaras IP vs analógicas", "videovigilancia empresarial".',
+    image: 'almacen-centro-distribucion',
+    imageAlt: 'Pasillo de un centro de distribución con estanterías altas llenas de cajas',
+    published: '2026-11-13',
+    updated: '2026-11-13',
+    readingMinutes: 6,
+  },
 ];
 
 export const getPost = (slug: string) => {

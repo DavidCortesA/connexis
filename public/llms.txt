@@ -1,6 +1,6 @@
 # ConneXis
 
-> "Conectamos tu mundo con soluciones inteligentes". ConneXis es un proveedor de soluciones tecnológicas empresariales: redes de comunicaciones y ciberseguridad para pequeñas y medianas empresas (PyMEs) en Monterrey, Nuevo León, México. Oficina en San Nicolás de los Garza, N.L. Atención en sitio en Monterrey y su área metropolitana.
+> "Conectamos tu mundo con soluciones inteligentes". ConneXis es un proveedor de soluciones tecnológicas empresariales: redes de comunicaciones, ciberseguridad y seguridad electrónica para pequeñas y medianas empresas (PyMEs) en Monterrey, Nuevo León, México. Oficina en San Nicolás de los Garza, N.L. Atención en sitio en Monterrey y su área metropolitana.
 
 - Teléfono y WhatsApp: +52 8129129134
 - Misión: impulsar la productividad de sus clientes con soluciones tecnológicas adaptadas a cada negocio, implementadas de manera eficiente y segura.
@@ -15,6 +15,7 @@
 
 - [Redes de comunicaciones](https://connexis.mx/servicios/redes-empresariales): redes empresariales LAN (routers, switches, VLAN), redes Wi‑Fi empresariales, interconexión de sucursales, cableado estructurado y fibra óptica, y diagnóstico y optimización de redes.
 - [Ciberseguridad](https://connexis.mx/servicios/ciberseguridad): firewall perimetral, prevención de intrusos (IPS), listas de control de acceso, protección contra malware, pruebas de penetración (hacking ético) y análisis de vulnerabilidades.
+- [Seguridad electrónica](https://connexis.mx/servicios/seguridad-electronica): cámaras de seguridad, alarmas, control de acceso, cercos eléctricos y monitoreo para oficinas, comercios, clínicas, bodegas y plantas.
 - Cableado estructurado UTP y enlaces de fibra óptica se ofrecen dentro del servicio de redes de comunicaciones y en proyectos de infraestructura.
 - [Solicitar servicio de redes](https://connexis.mx/evaluacion): página de solicitud del servicio de redes de comunicaciones, con formulario corto de contacto.
 
@@ -23,11 +24,12 @@
 
 - [Evaluación de vulnerabilidades: qué incluye, cuánto dura y qué recibe](https://connexis.mx/blog/evaluacion-vulnerabilidades)
 - [¿Qué es segmentar la red de una empresa y qué conviene separar?](https://connexis.mx/blog/segmentacion-red-empresarial)
+- [Cómo elegir un sistema de videovigilancia para su empresa](https://connexis.mx/blog/videovigilancia-empresas)
 -->
 
 ## Respuestas rápidas
 
-- ¿Qué es ConneXis? Una empresa de soluciones tecnológicas empresariales en Monterrey, Nuevo León: redes de comunicaciones y ciberseguridad para PyMEs.
+- ¿Qué es ConneXis? Una empresa de soluciones tecnológicas empresariales en Monterrey, Nuevo León: redes de comunicaciones, ciberseguridad y seguridad electrónica para PyMEs.
 - ¿Dónde está y a quién atiende? Oficina en San Nicolás de los Garza, N.L.; atiende empresas en Monterrey y su área metropolitana, con servicio en sitio.
 - ¿Cómo se contrata? Se deja una solicitud en https://connexis.mx/contacto o por WhatsApp (+52 8129129134); un especialista responde y agenda un diagnóstico o visita.
 - ¿Cuándo atienden? Lunes a viernes, de 9:00 a 18:00.
