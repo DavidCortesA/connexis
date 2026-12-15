@@ -1,4 +1,4 @@
-// Servicios = páginas PILAR de cada topic cluster (fase 1: tres servicios).
+// Servicios = páginas PILAR de cada topic cluster (fase 1: dos servicios).
 // Cada servicio enlaza a su artículo del blog (cluster) y el artículo enlaza de vuelta a su pilar.
 // Cableado estructurado y fibra óptica se mencionan solo en el home, sin página propia en esta fase.
 
@@ -10,7 +10,7 @@ export type IconName =
   | 'Fence' | 'BellRing' | 'Siren' | 'Eye' | 'Split' | 'Signal' | 'Activity' | 'IdCard' | 'Store'
   | 'Hospital' | 'Warehouse' | 'Building2' | 'Layers';
 
-export type ServiceSlug = 'ciberseguridad' | 'redes-empresariales' | 'seguridad-electronica';
+export type ServiceSlug = 'ciberseguridad' | 'redes-empresariales';
 
 export type Service = {
   slug: ServiceSlug;
@@ -198,82 +198,6 @@ export const services: Service[] = [
       { q: '¿Las pruebas de hacking ético son seguras?', a: 'Sí. Solo se hacen con autorización por escrito, con un alcance y horario acordados, y sin afectar la operación. Al final recibe un informe con lo encontrado y cómo corregirlo.' },
       { q: '¿Tienen que detener mi operación para implementar?', a: 'No. Planeamos los cambios por etapas y los cortes necesarios se hacen fuera de horario para que su equipo siga trabajando.' },
       { q: '¿Cuánto cuesta un proyecto de ciberseguridad?', a: 'Depende del número de usuarios, sucursales y equipos. Después de la evaluación le entregamos una propuesta con costos cerrados por etapa.' },
-    ],
-  },
-  {
-    slug: 'seguridad-electronica',
-    name: 'Seguridad electrónica',
-    short: 'Videovigilancia, alarmas, control de acceso, cercos eléctricos y monitoreo inteligente para proteger lo que más le importa.',
-    metaTitle: 'Seguridad electrónica para empresas en Monterrey | ConneXis',
-    metaDescription:
-      'Videovigilancia, alarmas, control de acceso, cercos eléctricos y monitoreo para empresas en Monterrey. Solicite una visita de asesoría.',
-    intent: 'Comercial-local: "seguridad electrónica Monterrey", "cámaras de seguridad para empresas", "control de acceso".',
-    eyebrow: 'Seguridad electrónica',
-    h1: 'Vea, controle y registre quién entra a su empresa, a cualquier hora',
-    lead:
-      'Instalamos sistemas de videovigilancia, alarmas, control de acceso, cercos eléctricos y monitoreo inteligente para proteger lo que más le importa. Adaptamos cada solución a sus necesidades, ya sea para oficinas, negocios, grandes instalaciones u hogares, porque cuidar su negocio va más allá de cerrar la puerta.',
-    tldr: [
-      'Qué es: sistemas para vigilar, controlar accesos y recibir alertas en su empresa.',
-      'Incluye: videovigilancia IP, alarmas, control de acceso, cercos y monitoreo.',
-      'Para quién: oficinas, comercios, clínicas, bodegas, plantas y residenciales.',
-      'Diferencia: cámaras en una red segmentada y protegida, no expuestas a internet.',
-      'Primer paso: visita de asesoría para levantar accesos y puntos ciegos.',
-    ],
-    image: 'camaras-videovigilancia',
-    imageAlt: 'Dos cámaras de videovigilancia tipo bala montadas en un muro de concreto',
-    image2: 'equipo-oficina-escritorios',
-    image2Alt: 'Oficina amplia con personas trabajando en sus escritorios frente a computadoras',
-    homeText: 'Instalamos cámaras de seguridad, alarmas, control de acceso y monitoreo para proteger sus instalaciones, su personal y sus activos.',
-    homeCta: 'Conocer soluciones de seguridad electrónica',
-    cta: 'Solicitar visita de asesoría',
-    formValue: 'Seguridad electrónica',
-    risks: [
-      { icon: 'Eye', title: 'Puntos ciegos', text: 'Accesos, estacionamientos o almacenes sin cobertura donde nadie ve lo que pasa.' },
-      { icon: 'KeyRound', title: 'Llaves compartidas', text: 'Sin registro de quién entró, a qué área y a qué hora.' },
-      { icon: 'TriangleAlert', title: 'Cámaras expuestas', text: 'Grabadores con contraseña de fábrica y abiertos a internet: un riesgo de ciberseguridad.' },
-    ],
-    includes: [
-      { icon: 'Cctv', title: 'Videovigilancia IP', text: 'Cámaras de alta definición, grabación y visualización desde el celular.' },
-      { icon: 'BellRing', title: 'Alarmas', text: 'Sensores de intrusión, botones de pánico y avisos a su celular.' },
-      { icon: 'IdCard', title: 'Control de acceso', text: 'Acceso con tarjeta, huella o código por persona, área y horario.' },
-      { icon: 'Fence', title: 'Cercos eléctricos', text: 'Protección perimetral disuasiva con energizador y señalización.' },
-      { icon: 'Activity', title: 'Monitoreo inteligente', text: 'Alertas, revisión de eventos y reportes de accesos.' },
-      { icon: 'ShieldCheck', title: 'Integración segura', text: 'Cámaras y controles en una red separada, con acceso remoto cifrado.' },
-    ],
-    comparison: {
-      caption: 'Tipos de instalación de seguridad electrónica según el sector',
-      head: ['Sector', 'Riesgo principal', 'Instalación recomendada'],
-      rows: [
-        ['Oficinas', 'Acceso de personas no autorizadas', 'Control de acceso por tarjeta y cámaras en accesos'],
-        ['Comercios', 'Robo hormiga y asaltos', 'Videovigilancia en cajas, alarmas y botón de pánico'],
-        ['Clínicas', 'Zonas restringidas y farmacia', 'Control de acceso por área y registro de entradas'],
-        ['Bodegas y plantas', 'Intrusión perimetral y robo', 'Cercos, alarmas perimetrales y cámaras con visión nocturna'],
-        ['Residenciales', 'Accesos vehiculares', 'Control de acceso vehicular y cámaras de lectura de placas'],
-      ],
-    },
-    scenarios: [
-      { icon: 'Store', title: 'Comercios', text: 'Cámaras en cajas y accesos, alarmas y botón de pánico.' },
-      { icon: 'Hospital', title: 'Clínicas', text: 'Control de acceso a farmacia, archivo y áreas restringidas.' },
-      { icon: 'Warehouse', title: 'Bodegas y plantas', text: 'Protección perimetral, cercos y cámaras nocturnas.' },
-    ],
-    benefits: [
-      { title: 'Evidencia y control', text: 'Grabación clara y registro de quién entra a cada área.' },
-      { title: 'Prevención', text: 'Las cámaras y cercos visibles disuaden intentos de robo.' },
-      { title: 'Desde su celular', text: 'Vea cámaras y reciba alertas donde esté, de forma segura.' },
-      { title: 'Todo integrado', text: 'Un solo proveedor para seguridad física, red y ciberseguridad.' },
-    ],
-    process: [
-      { title: 'Visita de asesoría', text: 'Recorremos el sitio y detectamos accesos, puntos ciegos y riesgos.' },
-      { title: 'Propuesta', text: 'Equipos, ubicación de cada dispositivo, tiempos y costo cerrado.' },
-      { title: 'Instalación', text: 'Montaje, cableado, configuración y pruebas de cada sistema.' },
-      { title: 'Capacitación y monitoreo', text: 'Le enseñamos a usarlo y damos seguimiento a eventos y mantenimiento.' },
-    ],
-    faqs: [
-      { q: '¿Puedo ver las cámaras desde mi celular?', a: 'Sí. Configuramos la visualización remota con acceso cifrado y contraseñas propias, sin dejar el grabador expuesto a internet.' },
-      { q: '¿Qué control de acceso me conviene: tarjeta, huella o código?', a: 'Depende del número de personas y del nivel de seguridad. La tarjeta es práctica para oficinas; la huella evita préstamos de credenciales; el código sirve para accesos secundarios. En la visita le recomendamos la mejor opción.' },
-      { q: '¿Instalan cercos eléctricos?', a: 'Sí, con energizador, señalización y conexión a alarma, cumpliendo las recomendaciones de seguridad para su instalación.' },
-      { q: '¿Las cámaras afectan la velocidad de mi red?', a: 'No si se diseñan bien. Las conectamos a una red separada (VLAN) con capacidad suficiente para que no compitan con la operación.' },
-      { q: '¿Qué pasa en la visita de asesoría?', a: 'Recorremos sus instalaciones, identificamos accesos, puntos ciegos y riesgos, y después le entregamos una propuesta por escrito con equipos, ubicación y costos.' },
     ],
   },
 ];

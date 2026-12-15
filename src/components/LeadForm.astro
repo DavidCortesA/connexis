@@ -35,7 +35,7 @@ const formName = 'solicitud';
 const trackingFields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'];
 const H = headingLevel;
 const f = (name: string) => `${id}-${name}`;
-const serviceOptions = ['Redes de comunicaciones', 'Ciberseguridad', 'Seguridad electrónica', 'Cableado estructurado', 'Fibra óptica', 'Otro'];
+const serviceOptions = ['Redes de comunicaciones', 'Ciberseguridad', 'Cableado estructurado', 'Fibra óptica', 'Otro'];
 ---
 <form class="lead" id={id} name={formName} method="POST" action="/gracias" novalidate
   data-netlify="true" netlify-honeypot="bot-field" data-lead-form data-endpoint={ENV.formEndpoint} data-source={source}

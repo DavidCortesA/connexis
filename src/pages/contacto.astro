@@ -69,7 +69,7 @@ const contactSchema = [{ '@type': 'ContactPage', name: 'Contacto ConneXis', url:
 
 <script>
   // Preselecciona el servicio si llega como /contacto?servicio=redes-empresariales
-  const map: Record<string, string> = { ciberseguridad: 'Ciberseguridad', 'redes-empresariales': 'Redes de comunicaciones', 'seguridad-electronica': 'Seguridad electrónica' };
+  const map: Record<string, string> = { ciberseguridad: 'Ciberseguridad', 'redes-empresariales': 'Redes de comunicaciones' };
   const v = map[new URLSearchParams(location.search).get('servicio') ?? ''];
   const sel = document.querySelector<HTMLSelectElement>('#form-contacto-servicio');
   if (v && sel) sel.value = v;

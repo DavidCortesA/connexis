@@ -10,7 +10,7 @@
  * @property {boolean} ejemplo
  * @property {string} title
  * @property {string} sector
- * @property {'ciberseguridad'|'redes-empresariales'|'seguridad-electronica'} service
+ * @property {'ciberseguridad'|'redes-empresariales'} service
  * @property {string} serviceLabel
  * @property {string} location
  * @property {string} duration
@@ -52,34 +52,6 @@ export const cases = [
       { value: '3', label: 'sucursales conectadas por VPN' },
       { value: '100%', label: 'de accesos con usuario propio' },
       { value: '0', label: 'contraseñas compartidas' },
-    ],
-  },
-  {
-    slug: 'videovigilancia-clinica',
-    ejemplo: true,
-    title: 'Videovigilancia y control de acceso en una clínica',
-    sector: 'Salud',
-    service: 'seguridad-electronica',
-    serviceLabel: 'Seguridad electrónica',
-    location: 'San Nicolás de los Garza, N.L.',
-    duration: '2 semanas',
-    image: 'recepcion-clinica-hospital',
-    imageAlt: 'Recepción iluminada de una clínica con mostrador y señalización',
-    challenge: 'Áreas sin vigilancia y llaves compartidas para zonas restringidas.',
-    solution: 'Cámaras en accesos y control de acceso por persona.',
-    result: 'Registro de entradas por persona y por área.',
-    context:
-      'Clínica de especialidades con farmacia y archivo clínico. El acceso a zonas restringidas dependía de llaves físicas que circulaban entre el personal de cada turno.',
-    steps: [
-      'Levantamiento de accesos, puntos ciegos y zonas restringidas.',
-      'Instalación de cámaras IP en accesos, farmacia y estacionamiento.',
-      'Control de acceso con tarjeta por persona y por horario.',
-      'Capacitación al personal y reporte mensual de accesos.',
-    ],
-    metrics: [
-      { value: '12', label: 'cámaras IP instaladas' },
-      { value: '4', label: 'zonas con acceso restringido' },
-      { value: '24/7', label: 'registro de entradas' },
     ],
   },
   {
