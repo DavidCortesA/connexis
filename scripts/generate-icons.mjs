@@ -4,7 +4,7 @@ import sharp from 'sharp';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { ISO_D, CONNE_D, XIS_D, DOT_D } from '../src/data/brand-paths.ts';
 
-const BG = '#0A0D10';
+const BG = '#181D22';
 const grad = `<linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5BC8DC"/><stop offset="1" stop-color="#1E6CC4"/></linearGradient>`;
 const pub = (f) => new URL(`../public/${f}`, import.meta.url);
 

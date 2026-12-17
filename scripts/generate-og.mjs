@@ -44,12 +44,12 @@ function html(page) {
 @font-face { font-family: Saira; src: url("${fontUrl}") format("woff2"); font-weight: 100 900; }
 * { box-sizing: border-box; margin: 0; }
 html, body { width: 1200px; height: 630px; overflow: hidden; }
-body { background: #0A0D10; color: #F3F5F7; font-family: Saira, Arial, sans-serif; position: relative; }
+body { background: #181D22; color: #F3F5F7; font-family: Saira, Arial, sans-serif; position: relative; }
 .glow { position: absolute; inset: 0; background: radial-gradient(620px 420px at 88% 18%, rgba(91,200,220,.22), transparent 70%), radial-gradient(520px 380px at 70% 105%, rgba(30,108,196,.25), transparent 70%); }
 .iso { position: absolute; right: -150px; top: 40px; opacity: .95; }
 .photo { position: absolute; right: 0; top: 0; width: 520px; height: 630px; background: url("${photo}") center / cover; }
 .photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(91,200,220,.28), rgba(30,108,196,.38)); mix-blend-mode: multiply; }
-.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0A0D10 0%, rgba(10,13,16,.7) 28%, rgba(10,13,16,.15) 100%); }
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #181D22 0%, rgba(24,29,34,.7) 28%, rgba(24,29,34,.15) 100%); }
 .main { position: absolute; left: 72px; top: 58px; bottom: 56px; width: ${page.photo ? 640 : 700}px; display: flex; flex-direction: column; }
 .logo { margin-left: -6px; }
 .copy { margin-top: auto; margin-bottom: auto; padding-top: 6px; }
