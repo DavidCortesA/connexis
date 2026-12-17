@@ -30,7 +30,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   </g>
   <rect x="72" y="250" width="56" height="4" fill="#8CD336"/>
   <text x="72" y="330" font-family="Helvetica, Arial, sans-serif" font-size="58" font-weight="700" fill="#FFFFFF">Ciberseguridad y redes</text>
-  <text x="72" y="400" font-family="Helvetica, Arial, sans-serif" font-size="58" font-weight="700" fill="#8CD336">para PyMEs en Monterrey</text>
+  <text x="72" y="400" font-family="Helvetica, Arial, sans-serif" font-size="58" font-weight="700" fill="#8CD336">para empresas y organizaciones</text>
   <text x="72" y="540" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#A7B0BC">connexis.mx · +52 8129129134</text>
 </svg>`;
 await sharp(Buffer.from(og)).jpeg({ quality: 86 }).toFile(pub('og-default.jpg').pathname);

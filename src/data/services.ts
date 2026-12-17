@@ -1,3 +1,5 @@
+import { segIntro, segSoluciones, segBeneficios } from './seguridad-electronica';
+
 // Servicios = páginas PILAR de cada topic cluster (fase 1: tres servicios).
 // Cada servicio enlaza a su artículo del blog (cluster) y el artículo enlaza de vuelta a su pilar.
 // Cableado estructurado y fibra óptica se mencionan solo en el home, sin página propia en esta fase.
@@ -83,7 +85,7 @@ export const services: Service[] = [
       { icon: 'Wifi', title: 'Estudio de cobertura Wi‑Fi', text: 'Medimos el espacio y ubicamos cada punto de acceso donde realmente se necesita.' },
       { icon: 'Network', title: 'Diseño de red', text: 'Topología, switches administrables y capacidad dimensionada para crecer.' },
       { icon: 'Layers', title: 'Segmentación (VLAN)', text: 'Redes separadas para oficinas, invitados, cámaras y punto de venta.' },
-      { icon: 'Router', title: 'Red inalámbrica empresarial', text: 'Puntos de acceso administrados desde una consola, con roaming sin cortes.' },
+      { icon: 'Cable', title: 'Cableado estructurado y fibra óptica', text: 'Infraestructura física para conectar equipos y dispositivos de red, con enlaces de fibra óptica.' },
       { icon: 'Activity', title: 'Monitoreo y estabilidad', text: 'Alertas de caídas y saturación para actuar antes de que el equipo lo note.' },
       { icon: 'Wrench', title: 'Mantenimiento', text: 'Actualizaciones, respaldos de configuración y soporte en sitio.' },
     ],
@@ -129,8 +131,8 @@ export const services: Service[] = [
     short: 'Defensa perimetral, prevención de intrusos, listas de control de acceso, protección contra malware, hacking ético y análisis de vulnerabilidades.',
     metaTitle: 'Ciberseguridad para empresas en Monterrey | ConneXis',
     metaDescription:
-      'Firewall perimetral, IPS, protección de endpoints y análisis de vulnerabilidades para PyMEs en Monterrey. Evaluación inicial y plan en lenguaje claro.',
-    intent: 'Comercial-local: "ciberseguridad para empresas Monterrey", "empresa de ciberseguridad PyME".',
+      'Firewall perimetral, IPS, protección de endpoints y análisis de vulnerabilidades para empresas y organizaciones públicas y privadas en Monterrey. Evaluación inicial y plan en lenguaje claro.',
+    intent: 'Comercial-local: "ciberseguridad para empresas Monterrey", "empresa de ciberseguridad".',
     // La página /servicios/ciberseguridad tiene su propio diseño (src/pages/servicios/ciberseguridad.astro)
     // con los textos del cliente (src/data/ciberseguridad.ts); tldr, comparison, scenarios, process y faqs ya no se muestran allí.
     eyebrow: 'Ciberseguridad',
@@ -138,7 +140,7 @@ export const services: Service[] = [
     lead: 'Identifique vulnerabilidades y fortalezca la seguridad de su empresa. Ayudamos a las empresas a identificar riesgos, evaluar sus vulnerabilidades y mejorar la protección de sus redes, sistemas y dispositivos.',
     tldr: [
       'Qué es: un servicio integral para proteger red, equipos y datos de su empresa.',
-      'Para quién: PyMEs de 5 a 250 usuarios en Monterrey y su área metropolitana.',
+      'Para quién: empresas y organizaciones públicas y privadas en Monterrey y su área metropolitana.',
       'Cómo empieza: evaluación de seguridad con informe de prioridades claras.',
       'Qué incluye: firewall, IPS, protección de endpoints, vulnerabilidades y pruebas autorizadas.',
       'Resultado: menos riesgo de paros, robo de datos o secuestro de información.',
@@ -166,7 +168,7 @@ export const services: Service[] = [
     ],
     comparison: {
       caption: 'Diferencia entre una red sin protección y una red protegida por ConneXis',
-      head: ['Aspecto', 'Red típica de una PyME', 'Red protegida por ConneXis'],
+      head: ['Aspecto', 'Red típica de una empresa', 'Red protegida por ConneXis'],
       rows: [
         ['Entrada a internet', 'Módem del proveedor, sin filtrado', 'Firewall con reglas e IPS'],
         ['Accesos', 'Usuarios y contraseñas compartidos', 'Usuario por persona y permisos por área'],
@@ -194,7 +196,7 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: '¿Qué incluye la evaluación de seguridad?', a: 'Revisamos la red, el firewall, los accesos y los equipos de su empresa, y le entregamos un informe con los hallazgos ordenados por prioridad y recomendaciones prácticas en lenguaje claro.' },
-      { q: '¿Mi empresa es demasiado pequeña para necesitar ciberseguridad?', a: 'No. Las PyMEs son un blanco frecuente porque suelen tener menos defensas. Un firewall bien configurado, cuentas por usuario y protección de equipos reducen mucho el riesgo con una inversión acotada.' },
+      { q: '¿Mi empresa es demasiado pequeña para necesitar ciberseguridad?', a: 'No. Las organizaciones con menos recursos son un blanco frecuente porque suelen tener menos defensas. Un firewall bien configurado, cuentas por usuario y protección de equipos reducen mucho el riesgo con una inversión acotada.' },
       { q: '¿Las pruebas de hacking ético son seguras?', a: 'Sí. Solo se hacen con autorización por escrito, con un alcance y horario acordados, y sin afectar la operación. Al final recibe un informe con lo encontrado y cómo corregirlo.' },
       { q: '¿Tienen que detener mi operación para implementar?', a: 'No. Planeamos los cambios por etapas y los cortes necesarios se hacen fuera de horario para que su equipo siga trabajando.' },
       { q: '¿Cuánto cuesta un proyecto de ciberseguridad?', a: 'Depende del número de usuarios, sucursales y equipos. Después de la evaluación le entregamos una propuesta con costos cerrados por etapa.' },
@@ -203,43 +205,32 @@ export const services: Service[] = [
   {
     slug: 'seguridad-electronica',
     name: 'Seguridad electrónica',
-    short: 'Videovigilancia, alarmas, control de acceso, cercos eléctricos y monitoreo inteligente para proteger lo que más le importa.',
+    short: 'Videovigilancia, alarmas y control de acceso para proteger sus instalaciones, supervisar actividades y controlar quién entra a sus espacios.',
     metaTitle: 'Seguridad electrónica para empresas en Monterrey | ConneXis',
     metaDescription:
-      'Videovigilancia, alarmas, control de acceso, cercos eléctricos y monitoreo para empresas en Monterrey. Solicite una visita de asesoría.',
+      'Videovigilancia, alarmas y control de acceso para empresas y organizaciones públicas y privadas en Monterrey. Solicite el servicio de seguridad electrónica.',
     intent: 'Comercial-local: "seguridad electrónica Monterrey", "cámaras de seguridad para empresas", "control de acceso".',
     eyebrow: 'Seguridad electrónica',
-    h1: 'Vea, controle y registre quién entra a su empresa, a cualquier hora',
-    lead:
-      'Instalamos sistemas de videovigilancia, alarmas, control de acceso, cercos eléctricos y monitoreo inteligente para proteger lo que más le importa. Adaptamos cada solución a sus necesidades, ya sea para oficinas, negocios, grandes instalaciones u hogares, porque cuidar su negocio va más allá de cerrar la puerta.',
+    h1: segIntro.h1,
+    lead: segIntro.lead,
     tldr: [
-      'Qué es: sistemas para vigilar, controlar accesos y recibir alertas en su empresa.',
-      'Incluye: videovigilancia IP, alarmas, control de acceso, cercos y monitoreo.',
-      'Para quién: oficinas, comercios, clínicas, bodegas, plantas y residenciales.',
-      'Diferencia: cámaras en una red segmentada y protegida, no expuestas a internet.',
-      'Primer paso: visita de asesoría para levantar accesos y puntos ciegos.',
+      'Qué es: soluciones de videovigilancia, alarmas y control de acceso para proteger las instalaciones.',
+      'Para quién: empresas y organizaciones públicas y privadas en Monterrey.',
     ],
     image: 'camaras-videovigilancia',
     imageAlt: 'Dos cámaras de videovigilancia tipo bala montadas en un muro de concreto',
     image2: 'equipo-oficina-escritorios',
     image2Alt: 'Oficina amplia con personas trabajando en sus escritorios frente a computadoras',
-    homeText: 'Instalamos cámaras de seguridad, alarmas, control de acceso y monitoreo para proteger sus instalaciones, su personal y sus activos.',
+    homeText: 'Instalamos cámaras de seguridad, alarmas y control de acceso para proteger sus instalaciones, su personal y sus activos.',
     homeCta: 'Conocer soluciones de seguridad electrónica',
-    cta: 'Solicitar visita de asesoría',
+    cta: 'Solicitar servicio de seguridad electrónica',
     formValue: 'Seguridad electrónica',
     risks: [
       { icon: 'Eye', title: 'Puntos ciegos', text: 'Accesos, estacionamientos o almacenes sin cobertura donde nadie ve lo que pasa.' },
       { icon: 'KeyRound', title: 'Llaves compartidas', text: 'Sin registro de quién entró, a qué área y a qué hora.' },
       { icon: 'TriangleAlert', title: 'Cámaras expuestas', text: 'Grabadores con contraseña de fábrica y abiertos a internet: un riesgo de ciberseguridad.' },
     ],
-    includes: [
-      { icon: 'Cctv', title: 'Videovigilancia IP', text: 'Cámaras de alta definición, grabación y visualización desde el celular.' },
-      { icon: 'BellRing', title: 'Alarmas', text: 'Sensores de intrusión, botones de pánico y avisos a su celular.' },
-      { icon: 'IdCard', title: 'Control de acceso', text: 'Acceso con tarjeta, huella o código por persona, área y horario.' },
-      { icon: 'Fence', title: 'Cercos eléctricos', text: 'Protección perimetral disuasiva con energizador y señalización.' },
-      { icon: 'Activity', title: 'Monitoreo inteligente', text: 'Alertas, revisión de eventos y reportes de accesos.' },
-      { icon: 'ShieldCheck', title: 'Integración segura', text: 'Cámaras y controles en una red separada, con acceso remoto cifrado.' },
-    ],
+    includes: segSoluciones,
     comparison: {
       caption: 'Tipos de instalación de seguridad electrónica según el sector',
       head: ['Sector', 'Riesgo principal', 'Instalación recomendada'],
@@ -256,12 +247,7 @@ export const services: Service[] = [
       { icon: 'Hospital', title: 'Clínicas', text: 'Control de acceso a farmacia, archivo y áreas restringidas.' },
       { icon: 'Warehouse', title: 'Bodegas y plantas', text: 'Protección perimetral, cercos y cámaras nocturnas.' },
     ],
-    benefits: [
-      { title: 'Evidencia y control', text: 'Grabación clara y registro de quién entra a cada área.' },
-      { title: 'Prevención', text: 'Las cámaras y cercos visibles disuaden intentos de robo.' },
-      { title: 'Desde su celular', text: 'Vea cámaras y reciba alertas donde esté, de forma segura.' },
-      { title: 'Todo integrado', text: 'Un solo proveedor para seguridad física, red y ciberseguridad.' },
-    ],
+    benefits: segBeneficios,
     process: [
       { title: 'Visita de asesoría', text: 'Recorremos el sitio y detectamos accesos, puntos ciegos y riesgos.' },
       { title: 'Propuesta', text: 'Equipos, ubicación de cada dispositivo, tiempos y costo cerrado.' },

@@ -8,7 +8,7 @@ import PostLayout from '../../layouts/PostLayout.astro';
 const faqs = [
   { q: '¿Necesito equipos nuevos para segmentar mi red?', a: 'Necesita switches y puntos de acceso administrables que soporten VLAN. Muchos equipos de oficina ya lo hacen; los de uso doméstico normalmente no.' },
   { q: '¿La segmentación hace más lenta la red?', a: 'No. Bien configurada suele mejorar el rendimiento, porque el tráfico de cámaras o invitados deja de competir con el de la operación.' },
-  { q: '¿Cuántas redes debo tener?', a: 'Para la mayoría de PyMEs bastan entre tres y cinco: oficina, invitados, cámaras y, si aplica, punto de venta y equipos especiales.' },
+  { q: '¿Cuántas redes debo tener?', a: 'Para la mayoría de las empresas bastan entre tres y cinco: oficina, invitados, cámaras y, si aplica, punto de venta y equipos especiales.' },
   { q: '¿Segmentar sustituye al firewall?', a: 'No, lo complementa. El firewall controla qué entra y sale de internet; la segmentación controla qué puede hablar con qué dentro de su red.' },
 ];
 const tldr = [
@@ -26,7 +26,7 @@ const tldr = [
   faqs={faqs}
 >
   <h2>¿Por qué no conviene tener una sola red para todo?</h2>
-  <p>En muchas PyMEs, la computadora de nómina, la cámara del estacionamiento y el celular de un visitante están en la misma red. Eso tiene tres consecuencias:</p>
+  <p>En muchas empresas, la computadora de nómina, la cámara del estacionamiento y el celular de un visitante están en la misma red. Eso tiene tres consecuencias:</p>
   <ul>
     <li><strong>Riesgo de propagación:</strong> un equipo infectado puede llegar a cualquier otro.</li>
     <li><strong>Visibilidad indebida:</strong> un invitado podría ver impresoras, carpetas compartidas o cámaras.</li>
@@ -36,7 +36,7 @@ const tldr = [
   <h2>¿Qué redes conviene separar en una empresa?</h2>
   <div class="table-wrap">
     <table>
-      <caption>Segmentación recomendada para una PyME</caption>
+      <caption>Segmentación recomendada para una empresa</caption>
       <thead><tr><th scope="col">Red (VLAN)</th><th scope="col">Quién se conecta</th><th scope="col">Qué puede hacer</th></tr></thead>
       <tbody>
         <tr><th scope="row">Oficina</th><td>Computadoras y servidores de la empresa</td><td>Acceso a sistemas internos e internet</td></tr>

@@ -4,7 +4,7 @@ import type { IconName } from './services';
 
 export const redesIntro = {
   problemasTitulo: '¿Su red está respondiendo a las necesidades de su empresa?',
-  problemasTexto: 'Una infraestructura de red inadecuada puede provocar interrupciones, lentitud y problemas de conectividad que afectan las operaciones.',
+  problemasTexto: 'Una infraestructura de red inadecuada puede provocar paros de producción, interrupciones, lentitud y problemas de conectividad que afectan las operaciones.',
   problemasLista: 'En ConneXis podemos ayudarle a resolver situaciones como:',
   solucionesTitulo: 'Soluciones de conectividad e infraestructura para su empresa',
   beneficiosTitulo: 'Una red preparada para las necesidades de su negocio',
@@ -41,7 +41,7 @@ export const redesSoluciones: { icon: IconName; title: string; text: string; ite
     icon: 'Cable',
     title: 'Cableado estructurado y fibra óptica',
     text: 'Infraestructura física para conectar equipos y dispositivos de red.',
-    items: ['Cableado estructurado UTP.', 'Instalación y organización de racks.', 'Patch panels y puntos de red.', 'Enlaces de fibra óptica.'],
+    items: ['Cableado estructurado UTP.', 'Instalación y organización de racks.', 'Patch panels y nodos de red.', 'Enlaces de fibra óptica.'],
   },
   {
     icon: 'Gauge',

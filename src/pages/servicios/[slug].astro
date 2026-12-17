@@ -17,8 +17,8 @@ import { SITE, whatsappUrl } from '../../data/site';
 import { img } from '../../data/images';
 
 export function getStaticPaths() {
-  // redes-empresariales y ciberseguridad tienen página propia (.astro) con el contenido del cliente.
-  return services.filter((s) => s.slug !== 'redes-empresariales' && s.slug !== 'ciberseguridad').map((s) => ({ params: { slug: s.slug }, props: { s } }));
+  // Los tres servicios tienen página propia (.astro) con el contenido del cliente; esta plantilla queda para servicios nuevos.
+  return services.filter((s) => !['redes-empresariales', 'ciberseguridad', 'seguridad-electronica'].includes(s.slug)).map((s) => ({ params: { slug: s.slug }, props: { s } }));
 }
 const { s } = Astro.props as { s: Service };
 // const related = postsByPillar(s.slug);
@@ -81,7 +81,7 @@ const serviceSchema = {
     <div class="wrap">
       <div class="section-head" data-reveal>
         <p class="eyebrow">El problema</p>
-        <h2 id="riesgos">Riesgos comunes en una PyME</h2>
+        <h2 id="riesgos">Riesgos comunes en una empresa</h2>
         <p class="muted">Situaciones frecuentes que se pueden prevenir con la infraestructura adecuada.</p>
       </div>
       <ul class="grid g3">
